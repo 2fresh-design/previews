@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agent pro každý projekt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column, summary first, two-role diagram as the centrepiece, tables for scope and cost */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b1f27; --muted: #5b6372;
+  --line: #dde1e8; --accent: #2b5fd9; --accent-soft: #e6edfc; --ok: #1f7a4d; --no: #b03a2e;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1a1e26; --fg: #e7eaf0; --muted: #9aa3b2;
+  --line: #2c323d; --accent: #7aa2ff; --accent-soft: #1f2a44; --ok: #5cc48f; --no: #ef8579; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1e26; --fg: #e7eaf0; --muted: #9aa3b2;
+  --line: #2c323d; --accent: #7aa2ff; --accent-soft: #1f2a44; --ok: #5cc48f; --no: #ef8579; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; margin-bottom: 12px; }
+h3 { font-size: 1rem; }
+p { margin: 0 0 10px; max-width: 68ch; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.summary { background: var(--accent-soft); border-radius: 10px; padding: 20px 22px; }
+.summary ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.role { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.role .who { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.role ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yes { color: var(--ok); font-weight: 600; }
+.no { color: var(--no); font-weight: 600; }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.ask { border: 2px solid var(--accent); border-radius: 10px; padding: 18px 22px; }
+.ask ol { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.note { font-size: .85rem; color: var(--muted); }
+code { font-size: .88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.diagram svg text { font-family: var(--body); font-size: 13px; }
+.diagram .b { font-weight: 600; } .diagram .s { font-size: 11px; }
+.diagram .lbl { fill: var(--fg); } .diagram .sub { fill: var(--muted); }
+.diagram .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.diagram .group { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.diagram .hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .sep { stroke: var(--no); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.diagram .arr { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram .ahead { fill: var(--muted); }
+.diagram .badge { fill: var(--accent); } .diagram .bnum { fill: var(--surface); font-size: 11px; font-weight: 700; }
+.legend { margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Grid · nápad k diskusi · 28. 11. 2026</div>
+  <h1>Agent pro každý projekt</h1>
+  <p class="lede">Nápad: lead designeři by si spravovali vlastního agenta pro svůj projekt. Do Gridu a k ostatním agentům by přístup neměli. Zatím nevíme, jestli to budeme dělat, a chci znát tvůj názor.</p>
+</header>
+
+<section class="summary">
+  <h3>V kostce</h3>
+  <ul>
+    <li><b>Podnět:</b> Dušan Ďurajka se ptal, jak je Leada postavená, a uvažuje o podobném agentovi pro svůj tým na projektu PCT. To mě inspirovalo nápad sepsat.</li>
+    <li><b>Dnes:</b> agenta umí založit a měnit jen ten, kdo pracuje v Gridu (Lukáš, Milan).</li>
+    <li><b>Nápad:</b> dvě role. <b>Provozovatel</b> agenta zakládá a určuje přístupy. <b>Správce agenta</b> ladí jeho chování přes repo agenta (Vault).</li>
+    <li><b>Oddělení:</b> agent na ostatní agenty nevidí (platí už dnes). Správce nemá přístup do Gridu ani na server.</li>
+    <li><b>Do budoucna:</b> stejným postupem by agenta mohl dostat každý lead designer. Z toho by mohl vzniknout interní produkt.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Dvě role</h2>
+  <div class="roles">
+    <div class="role">
+      <h3>Provozovatel</h3>
+      <div class="who">Lukáš, Milan · pracuje v Gridu</div>
+      <ul>
+        <li>zakládá agenta: účet na serveru, klíče, paměť, Vault, Chat app</li>
+        <li>připojuje model a zdroje (projekt v MeetCapture, stránky v Notionu)</li>
+        <li>určuje, kdo s agentem smí mluvit a jaké nástroje má</li>
+        <li>aktualizace, zálohy, řešení výpadků</li>
+      </ul>
+    </div>
+    <div class="role">
+      <h3>Správce agenta</h3>
+      <div class="who">lead designer projektu, např. Dušan · pracuje jen ve Vaultu</div>
+      <ul>
+        <li>povaha agenta a jak odpovídá (SOUL)</li>
+        <li>pravidelné úlohy: připomínky, shrnutí schůzek, přehledy</li>
+        <li>znalosti agenta: dokumenty a poznámky ve Vaultu</li>
+        <li>upravuje na GitHubu nebo ve vlastním Claude Code podle návodu ve Vaultu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Kdo kam vidí</h2>
+  <div class="diagram">
+<svg viewBox="0 0 800 330" role="img" aria-label="Provozovatelé zakládají agenty na serveru; Dušan upravuje jen Vault agenta PCT, server změnu stáhne, zkontroluje a nasadí; agenti jsou od sebe oddělení" style="width:100%;min-width:640px;height:auto">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs>
+  <rect class="box" x="20" y="110" width="150" height="90" rx="8"/>
+  <text class="lbl b" x="95" y="142" text-anchor="middle">Grid</text>
+  <text class="sub" x="95" y="162" text-anchor="middle">Lukáš, Milan</text>
+  <text class="sub" x="95" y="180" text-anchor="middle">jen provozovatelé</text>
+  <rect class="group" x="230" y="20" width="320" height="300" rx="10"/>
+  <text class="lbl b" x="390" y="44" text-anchor="middle">Server grid-01</text>
+  <rect class="box" x="250" y="60" width="110" height="40" rx="6"/><text class="lbl" x="305" y="85" text-anchor="middle">Holly</text>
+  <rect class="box" x="250" y="115" width="110" height="40" rx="6"/><text class="lbl" x="305" y="140" text-anchor="middle">Leada</text>
+  <line class="sep" x1="245" y1="180" x2="365" y2="180"/><text class="sub s" x="305" y="173" text-anchor="middle">oddělené účty</text>
+  <rect class="hot" x="250" y="200" width="110" height="44" rx="6"/><text class="lbl b" x="305" y="227" text-anchor="middle">Agent PCT</text>
+  <rect class="box" x="400" y="200" width="125" height="44" rx="6"/><text class="lbl" x="462" y="218" text-anchor="middle">Nasazení změn</text><text class="sub s" x="462" y="235" text-anchor="middle">každou hodinu</text>
+  <rect class="group" x="630" y="20" width="160" height="170" rx="10"/>
+  <text class="lbl b" x="710" y="44" text-anchor="middle">GitHub: Vaulty</text>
+  <rect class="box" x="645" y="60" width="130" height="40" rx="6"/><text class="lbl" x="710" y="85" text-anchor="middle">Vault Leady</text>
+  <rect class="hot" x="645" y="120" width="130" height="40" rx="6"/><text class="lbl b" x="710" y="145" text-anchor="middle">Vault PCT</text>
+  <rect class="box" x="645" y="250" width="130" height="50" rx="6"/><text class="lbl b" x="710" y="271" text-anchor="middle">Dušan</text><text class="sub s" x="710" y="288" text-anchor="middle">správce agenta PCT</text>
+  <path class="arr" d="M170 155H228" marker-end="url(#ah)"/><text class="sub s" x="199" y="147" text-anchor="middle">zakládá</text>
+  <path class="arr" d="M710 250V163" marker-end="url(#ah)"/>
+  <path class="arr" d="M645 140H580V222H528" marker-end="url(#ah)"/>
+  <path class="arr" d="M400 222H363" marker-end="url(#ah)"/>
+  <circle class="badge" cx="710" cy="215" r="10"/><text class="bnum" x="710" y="219" text-anchor="middle">1</text>
+  <circle class="badge" cx="580" cy="181" r="10"/><text class="bnum" x="580" y="185" text-anchor="middle">2</text>
+  <circle class="badge" cx="381" cy="205" r="10"/><text class="bnum" x="381" y="209" text-anchor="middle">3</text>
+</svg>
+  <p class="note legend"><b>1</b> Dušan upraví Vault agenta PCT. <b>2</b> Server si ho každou hodinu stáhne a zkontroluje. <b>3</b> Platnou změnu nasadí agentovi. K Holly, Leadě ani do Gridu se Dušan nedostane.</p>
+</div>
+  <p class="note">Každý agent má na serveru vlastní uživatelský účet, šifrovací klíč, paměť (vlastní tenant v Hindsightu) a Vault s vlastním klíčem. U Leady je ověřené, že se k Holly nedostane: její klíč k repu Holly a ke Gridu GitHub odmítl.</p>
+</section>
+
+<section>
+  <h2>Co správce smí měnit</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Oblast</th><th>Správce</th><th>Proč</th></tr></thead>
+    <tbody>
+      <tr><td>Povaha a styl odpovědí (SOUL)</td><td class="yes">ano</td><td>je to jeho agent a jeho tým</td></tr>
+      <tr><td>Pravidelné úlohy (čas, text, kam posílá)</td><td class="yes">ano</td><td>jen do prostorů, kde agent už je</td></tr>
+      <tr><td>Dokumenty a poznámky ve Vaultu</td><td class="yes">ano</td><td>znalosti agenta</td></tr>
+      <tr><td>Kdo s agentem smí mluvit</td><td class="no">ne</td><td>přístup k datům klienta, rozhoduje provozovatel</td></tr>
+      <tr><td>Nástroje (spouštění kódu, prohlížeč…)</td><td class="no">ne</td><td>bezpečnost serveru</td></tr>
+      <tr><td>Model a jeho nastavení</td><td class="no">ne</td><td>náklady a limity předplatného</td></tr>
+      <tr><td>Zdroje mimo přidělený projekt</td><td class="no">ne</td><td>agent má vidět jen svůj projekt</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Jak se změna dostane k agentovi</h2>
+  <ol class="steps">
+    <li><b>Správce upraví soubor</b> ve složce <code>agent/</code> ve Vaultu a uloží změnu (commit).</li>
+    <li><b>Úloha na serveru</b> si každou hodinu Vault stáhne a zkontroluje, že se změna týká jen povolených souborů a má platný formát.</li>
+    <li><b>Platnou změnu nasadí</b> (SOUL, úlohy) a zapíše do logu, co nasadila.</li>
+    <li><b>Neplatnou změnu nenasadí</b> a napíše správci do Chatu proč. Agent jede dál s posledním platným nastavením.</li>
+  </ol>
+  <p class="note">Část už funguje: Leadina povaha je ve Vaultu (<code>docs/leada-soul.md</code>) a na server ji dnes kopíruje Grid ručně. Nová je automatická kontrola a nasazení.</p>
+</section>
+
+<section>
+  <h2>Kdybychom do toho šli</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Fáze</th><th>Co</th><th>Hotovo, když</th></tr></thead>
+    <tbody>
+      <tr><td>1. Leada jako první</td><td>nasazovací úloha a návod pro správce, správcem je Milan</td><td>Milanova změna SOUL ve Vaultu se do hodiny projeví a chybná změna se nenasadí</td></tr>
+      <tr><td>2. Agent pro PCT</td><td>založení stejně jako Leada, Dušan správcem</td><td>Dušan sám změní chování agenta a nemá přístup na server ani do Gridu</td></tr>
+      <tr><td>3. Pro všechny leady</td><td>žádost o agenta jedním formulářem, Grid založí podle postupu</td><td>nový agent do jednoho dne bez ruční práce mimo schválení</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Odhad fáze 1 je asi den práce v Gridu. Fáze 3 je zatím jen směr, o tom se rozhodne podle zkušenosti z fází 1 a 2.</p>
+</section>
+
+<section>
+  <h2>Náklady dosud</h2>
+  <p>Model platíme paušálem: Holly i Leada jedou na Lukášově předplatném ChatGPT/Codex, takže za tokeny nic navíc neplatíme. Sdílíme ale jeho limity s Gridem a Penny. Pro představu, kolik by stejný provoz stál přes placené API:</p>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Položka</th><th>Holly</th><th>Leada</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr><td>Provoz od</td><td class="num">14. 9. 2026</td><td class="num">21. 11. 2026</td><td></td></tr>
+      <tr><td>Volání modelu</td><td class="num">1 086</td><td class="num">182</td><td>součet ze session databáze agenta</td></tr>
+      <tr><td>Tokeny vstup / z cache / výstup</td><td class="num">12,7 M / 74,0 M / 0,71 M</td><td class="num">1,5 M / 10,2 M / 0,07 M</td><td>výstup včetně uvažování</td></tr>
+      <tr><td>Kolik by to stálo přes API</td><td class="num">≈ 40 $</td><td class="num">≈ 5 $</td><td>ceník GPT-6.2 Sol: 2 $ vstup, 0,10 $ cache, 10 $ výstup za 1 M</td></tr>
+      <tr><td>Kolik to skutečně stojí</td><td class="num">0 $ navíc</td><td class="num">0 $ navíc</td><td>paušál, sdílené limity</td></tr>
+      <tr><td>Paměť (Hindsight přes OpenRouter)</td><td class="num">≈ 0,3 $ / měs.</td><td class="num">neměřeno</td><td>Holly 0,17 $ za 1. až 15. 11.</td></tr>
+      <tr><td>Server grid-01</td><td colspan="2">sdílený: 4 vCPU, 8 GB RAM</td><td>běží na něm i Penny, Petra a Hindsight; cenu jsem neověřil na faktuře</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Leadin údaj zahrnuje i testy během stavby. Holly v říjnu a listopadu měla dlouhé konverzace (až 227 tisíc tokenů), to od 19. 11. řeší automatické zkracování. Server měl 28. 11. volné asi 3 GB paměti: jeden další agent bez prohlížeče se vejde, pro fázi 3 bude potřeba větší server.</p>
+</section>
+
+<section class="ask">
+  <h2>Na co se tě chci zeptat</h2>
+  <ol>
+    <li><b>Dává ti to smysl?</b> Rozdělení na provozovatele a správce agenta, a lead designer bez přístupu do Gridu a na server.</li>
+    <li><b>Další agenti na tvém předplatném:</b> agent PCT by byl pátý na stejných limitech (Grid, Penny, Holly, Leada). Je to v pořádku, nebo bychom pro projektové agenty měli jiný účet?</li>
+    <li><b>Server:</b> jeden další agent se na grid-01 vejde. Agenti pro všechny leady by potřebovali větší server.</li>
+  </ol>
+  <h3 style="margin-top:16px">Kdybychom do toho šli</h3>
+  <ul>
+    <li><b>Ty:</b> souhlas s rolemi (zapíšeme ho do Gridu jako rozhodnutí) a potvrzení přihlášení modelu pro každého nového agenta, jako u Leady, asi 2 minuty.</li>
+    <li><b>Milan sám:</b> nasazovací úloha a návod pro správce (nejdřív na Leadě), založení agenta, přístup pro správce jen do jeho Vaultu.</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
