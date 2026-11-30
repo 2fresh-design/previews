@@ -198,19 +198,19 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <div class="feature-copy">
       <span class="eyebrow">Co doplnit</span>
       <h2>Sedm doplnění, seřazených podle přínosu.</h2>
-      <p class="copy">Kódy N1 až N7 jsou stejné jako v analýze v Gridu, aby se na ně dalo odkazovat.</p>
+      <p class="copy">U každého je napsané, které chyby z tabulky výše by zachytilo.</p>
     </div>
     <div class="tbl">
       <table>
-        <thead><tr><th>Kód a název</th><th>Co to je</th><th>Které chyby zachytí</th></tr></thead>
+        <thead><tr><th>Co</th><th>Co to je</th><th>Které chyby zachytí</th></tr></thead>
         <tbody>
-          <tr><td>N1 Kontrola agenta</td><td>Skript <code>agent-smoke.sh</code>, pouští se nad běžícím agentem po nasazení, restartu, upgradu Hermesu a změně modelu. Kontroluje to, co už jednou selhalo: připojení, tichý režim, kdo smí schvalovat, vypnuté spouštění kódu, reset konverzací, časové pásmo, Python a model u každé plánované úlohy, odepřený přístup k cizímu Vaultu a paměti. Každá nová lesson do něj přidá řádek.</td><td>Druhý agent, oprávnění, plánovaný běh, část cizích služeb. Asi 15 z 36.</td></tr>
-          <tr><td>N2 Kritéria přijetí</td><td>Ve specifikaci agenta ke každé povinnosti jeden řádek: kdo dostane co, kam, kdy a čím se doloží, že to prošlo. Bez vyplněné tabulky se nestaví.</td><td>Nenapsané požadavky, ověření pohledem.</td></tr>
-          <tr><td>N3 Zkušební prostor</td><td>Každý agent má soukromý testovací prostor. Nová úloha běží nejdřív tam, plánovaným během, ne ručním spuštěním. Do týmového prostoru se přepne po doručené zprávě.</td><td>Ruční a plánovaný běh, ověření pohledem.</td></tr>
-          <tr><td>N4 Testy skriptů</td><td>Pět skriptů, které běží u agentů, nemá žádný test (synchronizace přepisů, obnova knihovny, úkoly z Lead the way, zápis do Notionu, Hollyho oznámení). CI dnes pouští 4 z 9 testových souborů. Skript nasazený agentovi má test a CI pouští všechny.</td><td>Chyby ve vlastních skriptech.</td></tr>
-          <tr><td>N5 Výchozí profil agenta</td><td>Šablona nastavení, ze které nový agent vzniká, místo kopírování z Hollyho. V plánu je to položka A7, odložená za R1.</td><td>Druhý agent.</td></tr>
-          <tr><td>N6 Kontrola před spuštěním</td><td>Nezávislý čtecí subagent projde specifikaci a plán proti lessons a řekne, která poučení se na tuhle práci vztahují a co chybí. V jiném projektu taková kontrola našla skutečnou vadu u všech 11 plánů, které prošla.</td><td>Část cizích služeb a druhého agenta.</td></tr>
-          <tr><td>N7 Kontrola tajemství při uložení</td><td>Skript pro uložení tajemství ověří délku a začátek hodnoty.</td><td>Špatně uložené tajemství.</td></tr>
+          <tr><td>Kontrola agenta</td><td>Skript <code>agent-smoke.sh</code>, pouští se nad běžícím agentem po nasazení, restartu, upgradu Hermesu a změně modelu. Kontroluje to, co už jednou selhalo: připojení, tichý režim, kdo smí schvalovat, vypnuté spouštění kódu, reset konverzací, časové pásmo, Python a model u každé plánované úlohy, odepřený přístup k cizímu Vaultu a paměti. Každá nová lesson do něj přidá řádek.</td><td>Druhý agent, oprávnění, plánovaný běh, část cizích služeb. Asi 15 z 36.</td></tr>
+          <tr><td>Kritéria přijetí</td><td>Ve specifikaci agenta ke každé povinnosti jeden řádek: kdo dostane co, kam, kdy a čím se doloží, že to prošlo. Bez vyplněné tabulky se nestaví.</td><td>Nenapsané požadavky, ověření pohledem.</td></tr>
+          <tr><td>Zkušební prostor</td><td>Každý agent má soukromý testovací prostor. Nová úloha běží nejdřív tam, plánovaným během, ne ručním spuštěním. Do týmového prostoru se přepne po doručené zprávě.</td><td>Ruční a plánovaný běh, ověření pohledem.</td></tr>
+          <tr><td>Testy skriptů</td><td>Pět skriptů, které běží u agentů, nemá žádný test (synchronizace přepisů, obnova knihovny, úkoly z Lead the way, zápis do Notionu, Hollyho oznámení). CI dnes pouští 4 z 9 testových souborů. Skript nasazený agentovi má test a CI pouští všechny.</td><td>Chyby ve vlastních skriptech.</td></tr>
+          <tr><td>Výchozí profil agenta</td><td>Šablona nastavení, ze které nový agent vzniká, místo kopírování z Hollyho. V plánu to máme, ale až na později.</td><td>Druhý agent.</td></tr>
+          <tr><td>Kontrola před spuštěním</td><td>Nezávislý čtecí subagent projde specifikaci a plán proti lessons a řekne, která poučení se na tuhle práci vztahují a co chybí. V jiném projektu taková kontrola našla skutečnou vadu u všech 11 plánů, které prošla.</td><td>Část cizích služeb a druhého agenta.</td></tr>
+          <tr><td>Kontrola tajemství při uložení</td><td>Skript pro uložení tajemství ověří délku a začátek hodnoty.</td><td>Špatně uložené tajemství.</td></tr>
         </tbody>
       </table>
     </div>
@@ -224,12 +224,12 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     </div>
     <div class="tbl">
       <table>
-        <thead><tr><th>Kód</th><th>Dnes</th><th>Návrh</th></tr></thead>
+        <thead><tr><th>Co</th><th>Dnes</th><th>Návrh</th></tr></thead>
         <tbody>
-          <tr><td>Z1 Opakovaná lesson</td><td>Po druhém výskytu se z ní stává pravidlo v <code>CLAUDE.md</code>.</td><td>Po druhém výskytu se z ní stává kontrola ve skriptu. Text opakování nezastavil.</td></tr>
-          <tr><td>Z2 Záznam agenta</td><td>Jeden soubor míchá, co agent má dělat, co je nasazeno a co se kdy stalo. Leadin si proto odporuje (kdo smí psát: jednou Milan, jednou 14 lidí).</td><td>Rozdělit na specifikaci s kritérii a na stav. Historie patří do deníku.</td></tr>
-          <tr><td>Z3 Závěr dne v deníku</td><td>Povinný, ale prázdný v 7 z 19 deníků. Nic ho nekontroluje.</td><td>Přidat do kontroly deníku pro uzavřené dny.</td></tr>
-          <tr><td>X1 Řádek „Where we are" v plánu</td><td>Přes tisíc slov, sahá do září, týden nebyl aktuální.</td><td>Jedna věta a odkaz na poslední deník.</td></tr>
+          <tr><td>Opakovaná lesson</td><td>Po druhém výskytu se z ní stává pravidlo v <code>CLAUDE.md</code>.</td><td>Po druhém výskytu se z ní stává kontrola ve skriptu. Text opakování nezastavil.</td></tr>
+          <tr><td>Záznam agenta</td><td>Jeden soubor míchá, co agent má dělat, co je nasazeno a co se kdy stalo. Leadin si proto odporuje (kdo smí psát: jednou Milan, jednou 14 lidí).</td><td>Rozdělit na specifikaci s kritérii a na stav. Historie patří do deníku.</td></tr>
+          <tr><td>Závěr dne v deníku</td><td>Povinný, ale prázdný v 7 z 19 deníků. Nic ho nekontroluje.</td><td>Přidat do kontroly deníku pro uzavřené dny.</td></tr>
+          <tr><td>Řádek „Where we are" v plánu</td><td>Přes tisíc slov, sahá do září, týden nebyl aktuální.</td><td>Jedna věta a odkaz na poslední deník.</td></tr>
         </tbody>
       </table>
     </div>
@@ -243,12 +243,12 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     </div>
     <div class="tbl">
       <table>
-        <thead><tr><th>Krok</th><th>Co</th><th>Hotovo, když</th></tr></thead>
+        <thead><tr><th>Krok</th><th>Co se udělá</th><th>Hotovo, když</th></tr></thead>
         <tbody>
-          <tr><td>1. Kontrola agenta a zkušební prostor</td><td>N1, N3</td><td>Skript proběhne nad Hollym i Leadou a vypíše rozdíly. Leadina připomínka projde plánovaným během ve zkušebním prostoru před 7. prosincem.</td></tr>
-          <tr><td>2. Kritéria přijetí na Leadě</td><td>N2, Z2</td><td>Každá Leadina povinnost má řádek s kritériem a dokladem. Položky plánu o izolaci a o povinnostech s lidmi jsou uzavřené na základě dokladů, ne odhadu.</td></tr>
-          <tr><td>3. Testy skriptů</td><td>N4, N7</td><td>CI pouští všechny testy. Pět skriptů u agentů má test.</td></tr>
-          <tr><td>4. Před agentem pro PCT</td><td>N5, N6, Z1, Z3, X1</td><td>Agent pro Dušana vznikne z výchozího profilu a jeho specifikace projde kontrolou proti lessons, než se začne stavět.</td></tr>
+          <tr><td>1. Kontrola agenta a zkušební prostor</td><td>Kontrolní skript nad běžícím agentem a zkušební prostor pro každého agenta.</td><td>Skript proběhne nad Hollym i Leadou a vypíše rozdíly. Leadina připomínka projde plánovaným během ve zkušebním prostoru před 7. prosincem.</td></tr>
+          <tr><td>2. Kritéria přijetí na Leadě</td><td>Kritéria přijetí ke každé Leadině povinnosti. Její záznam rozdělený na specifikaci a stav.</td><td>Každá Leadina povinnost má řádek s kritériem a dokladem. Ověření izolace a ověření povinností s lidmi jsou uzavřené na základě dokladů, ne odhadu.</td></tr>
+          <tr><td>3. Testy skriptů</td><td>Testy pro skripty, které běží u agentů. Kontrola tajemství při uložení.</td><td>CI pouští všechny testy. Pět skriptů u agentů má test.</td></tr>
+          <tr><td>4. Před agentem pro PCT</td><td>Výchozí profil agenta, nezávislá kontrola před spuštěním a tři drobné úpravy zápisů z předchozí tabulky.</td><td>Agent pro Dušana vznikne z výchozího profilu a jeho specifikace projde kontrolou proti lessons, než se začne stavět.</td></tr>
         </tbody>
       </table>
     </div>
@@ -260,13 +260,8 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <ol>
       <li><b>Souhlas se směrem.</b> Dva nové kroky (kritéria předem, zkouška před spuštěním) a kontrolní skript, do kterého se zapisuje každé nové poučení.</li>
       <li><b>Tři nová pravidla v <code>CLAUDE.md</code>.</b> Specifikace agenta má kritéria přijetí. Nová úloha běží nejdřív ve zkušebním prostoru plánovaným během. Opakovaná lesson končí kontrolou ve skriptu. Přesné znění ti pošlu zvlášť, než se cokoli změní.</li>
-      <li><b>Výchozí profil dřív.</b> Položka A7 v plánu čeká na dokončení R1. Navrhuji ji udělat před agentem pro PCT, aby třetí agent nevznikal kopírováním z druhého.</li>
+      <li><b>Jednotný postup pro založení agenta udělat už teď.</b> V plánu ho máme až na později, po tom, co se Penny osvědčí v běžném provozu. Navrhuji ho připravit před agentem pro PCT, aby třetí agent nevznikal kopírováním nastavení z druhého.</li>
     </ol>
-    <div class="then">
-      <p><b>Od tebe:</b> ano nebo ne ke třem bodům výše. <code>CLAUDE.md</code> a <code>skills/</code> jsou chráněné cesty, bez tebe se nemění.</p>
-      <p><b>Milan sám:</b> kontrolní skript, zkušební prostory, kritéria pro Leadu, testy skriptů, úklid plánu.</p>
-      <p><b>Podklad:</b> celá analýza s tabulkou 36 chyb je v Gridu, <code>sessions/261130-workflow-analysis/analyza-workflow.md</code>.</p>
-    </div>
   </section>
 
   <footer><span>Grid · 2FRESH</span><span>Návrh ke schválení, 30. 11. 2026</span></footer>
