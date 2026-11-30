@@ -131,7 +131,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
       <h2>Grid dobře zapisuje, co se pokazilo. Chybám ale málo předchází.</h2>
       <div class="copy">
         <ul>
-          <li><b>Podnět:</b> při stavbě Leady a Hollyho jsme opravovali víc, než bych čekal. Nechal jsem projít deníky, lessons a šest mých dalších repozitářů, kde pracuji postupem specifikace, plán, testy, kód, kontrola.</li>
+          <li><b>Podnět:</b> při stavbě Leady a Hollyho jsme opravovali víc, než bych čekal. Nechal jsem proto projít deníky a lessons v Gridu a spočítat, co se pokazilo a jak jsme na to přišli.</li>
           <li><b>Co funguje:</b> deník, doklady u každého tvrzení, skilly pro komponenty, kontrola tajemství. To zůstává.</li>
           <li><b>Co chybí:</b> před stavbou kritéria, podle kterých se pozná, že věc funguje, a před spuštěním zkouška stejnou cestou, jakou to pak poběží naostro.</li>
           <li><b>Proč nestačí testy psané předem:</b> 23 z 36 chyb vzniklo na hranici s cizí službou nebo s prostředím serveru, ne v našem kódu.</li>
@@ -163,7 +163,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
         </tbody>
       </table>
     </div>
-    <p class="caption"><b>Opakování:</b> rozdíl mezi ručním a plánovaným během se vrátil třikrát (17., 24. a 28. listopadu), přestože poučení existovalo už od Penny. Z asi 41 lessons má jen zhruba osm zapsáno, co chybu příště zastaví strojově. Stejně to dopadlo v mém repozitáři uxwell-mentoring: poučení zapsaná jen textem se vracela, přestala až ve skriptu.</p>
+    <p class="caption"><b>Opakování:</b> rozdíl mezi ručním a plánovaným během se vrátil třikrát (17., 24. a 28. listopadu), přestože poučení existovalo už od Penny. Z asi 41 lessons má jen zhruba osm zapsáno, co chybu příště zastaví strojově.</p>
   </section>
 
   <section class="feature" id="mezera">
@@ -209,7 +209,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
           <tr><td>N3 Zkušební prostor</td><td>Každý agent má soukromý testovací prostor. Nová úloha běží nejdřív tam, plánovaným během, ne ručním spuštěním. Do týmového prostoru se přepne po doručené zprávě.</td><td>Ruční a plánovaný běh, ověření pohledem.</td></tr>
           <tr><td>N4 Testy skriptů</td><td>Pět skriptů, které běží u agentů, nemá žádný test (synchronizace přepisů, obnova knihovny, úkoly z Lead the way, zápis do Notionu, Hollyho oznámení). CI dnes pouští 4 z 9 testových souborů. Skript nasazený agentovi má test a CI pouští všechny.</td><td>Chyby ve vlastních skriptech.</td></tr>
           <tr><td>N5 Výchozí profil agenta</td><td>Šablona nastavení, ze které nový agent vzniká, místo kopírování z Hollyho. V plánu je to položka A7, odložená za R1.</td><td>Druhý agent.</td></tr>
-          <tr><td>N6 Kontrola před spuštěním</td><td>Nezávislý čtecí subagent projde specifikaci a plán proti lessons a řekne, která poučení se na tuhle práci vztahují a co chybí. V mých ostatních repozitářích je to nejlépe doložený krok: v uxwell-mentoring našel skutečnou vadu u všech 11 plánů.</td><td>Část cizích služeb a druhého agenta.</td></tr>
+          <tr><td>N6 Kontrola před spuštěním</td><td>Nezávislý čtecí subagent projde specifikaci a plán proti lessons a řekne, která poučení se na tuhle práci vztahují a co chybí. V jiném projektu taková kontrola našla skutečnou vadu u všech 11 plánů, které prošla.</td><td>Část cizích služeb a druhého agenta.</td></tr>
           <tr><td>N7 Kontrola tajemství při uložení</td><td>Skript pro uložení tajemství ověří délku a začátek hodnoty.</td><td>Špatně uložené tajemství.</td></tr>
         </tbody>
       </table>
@@ -220,7 +220,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <div class="feature-copy">
       <span class="eyebrow">Co změnit a zrušit</span>
       <h2>Tři změny, jedno zrušení.</h2>
-      <p class="copy">Z mých ostatních repozitářů nepřebírám návrhy v pen souborech, vícerolové panely nad specifikací ani samostatný commit s červeným testem. Řeší aplikaci s rozhraním, ne provoz agentů. Stav, poučení a rozhodnutí už Grid má vlastní.</p>
+      <p class="copy">Změny se týkají toho, kam se v Gridu zapisují poučení a stav agentů. Zrušit navrhuji jednu věc, kterou nikdo neudržuje.</p>
     </div>
     <div class="tbl">
       <table>
