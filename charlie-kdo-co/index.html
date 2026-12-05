@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Charlie: kdo co zařídí</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Co bude agent Charlie pro tým PCT umět, co si Dušan zařídí a spravuje sám a co jde přes Milana a Lukáše.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..750&display=swap">
+<style>
+/* Layout: the 2FRESH preview look (warm paper, near-black type, one pink accent); one table per question, owner column first-class. Single light theme on purpose. */
+:root {
+  --paper: #faf9f6; --ink: #242323; --muted: #686762; --line: #dedcd6; --white: #ffffff;
+  --pink: #ff70af; --pink-soft: #ffe3ef; --pink-ink: #543041;
+  --d: #1f6b45; --d-bg: #dff3e7; --m: #24548f; --m-bg: #e2ecf8; --l: #8b2f52; --l-bg: #f7e1ea; --x: #8a5a00; --x-bg: #fbefd2;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; }
+.shell { max-width: 1100px; margin: 0 auto; padding-block: 0 48px;
+  padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
+.site-header { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 16px; }
+.wordmark { display: inline-flex; gap: 10px; align-items: center; font-weight: 720; font-size: 19px; letter-spacing: -.04em; }
+.dot { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); }
+.header-note { font-size: 13px; color: var(--muted); }
+h1, h2 { margin: 0; letter-spacing: -.04em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 650; margin: 56px 0 20px; }
+h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; margin: 56px 0 16px; }
+p { line-height: 1.6; margin: 0 0 12px; max-width: 760px; }
+.lead { font-size: 19px; color: var(--muted); }
+.muted { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0 20px; font-size: 13px; color: var(--muted); }
+.who { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.w-d { background: var(--d-bg); color: var(--d); }
+.w-m { background: var(--m-bg); color: var(--m); }
+.w-l { background: var(--l-bg); color: var(--l); }
+.w-x { background: var(--x-bg); color: var(--x); }
+.tbl { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+tr.group th { background: var(--pink-soft); color: var(--pink-ink); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+td:first-child { font-weight: 500; width: 42%; }
+td.note { color: var(--muted); font-size: 13px; }
+.ask { background: var(--pink); border-radius: 14px; padding: 36px; margin-top: 56px; }
+.ask h2 { margin-top: 0; }
+.ask ol { margin: 0; padding-left: 22px; max-width: 780px; font-size: 16px; line-height: 1.6; }
+.ask li { margin-bottom: 10px; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) {
+  .shell { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .ask { padding: 24px 20px; }
+}
+</style>
+</head>
+<body style="margin:0">
+
+<div class="shell">
+  <header class="site-header"><span class="wordmark"><span class="dot" aria-hidden="true"></span>GRID</span><span class="header-note">2FRESH · agent pro tým PCT</span></header>
+
+  <h1>Charlie: kdo co zařídí.</h1>
+  <p class="lead">Charlie bude agent týmu PCT. Drží kontext projektu ze schůzek, chatu a Notionu a připravuje z něj zápisy, přehledy a odpovědi. Správcem je Dušan a cílem je, aby si Charlieho co nejvíc nastavoval a rozvíjel sám.</p>
+  <p class="muted">Návrh 5. 12. 2026. Co je označené „ověříme“, jsme ještě nezkoušeli.</p>
+
+  <div class="legend">
+    <span><span class="who w-d">Dušan</span> sám, bez čekání na kohokoli</span>
+    <span><span class="who w-m">Milan</span> Milan s Gridem, na serveru</span>
+    <span><span class="who w-l">Lukáš</span> přihlášení modelu a změna pravidel</span>
+    <span><span class="who w-x">ověříme</span> zatím nevíme, jestli to Dušan zvládne sám</span>
+  </div>
+
+  <h2>Co bude Charlie umět</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Schopnost</th><th>Kdy</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr class="group"><th colspan="3">První fáze</th></tr>
+      <tr><td>Sám stahuje přepisy schůzek PCT z MeetCapture a vytáhne z nich rozhodnutí, úkoly a otevřené otázky</td><td>na začátku</td><td class="note">Běží u Hollyho i Leady.</td></tr>
+      <tr><td>Krátký zápis do týmového chatu po každé schůzce</td><td>na začátku</td><td class="note">Nové, ale malé.</td></tr>
+      <tr><td>Návrhy zápisů a e-mailů pro klienta do Dušanova soukromého chatu</td><td>na začátku</td><td class="note">Klientovi nikdy nic neposílá.</td></tr>
+      <tr><td>Odpovídá v týmovém chatu po zmínce a v soukromém chatu, se zdrojem</td><td>na začátku</td><td class="note">Běží u Hollyho i Leady.</td></tr>
+      <tr><td>Udržuje stránku projektu v Notionu; větší změny briefu nejdřív navrhne</td><td>na začátku</td><td class="note">Navazuje na Hollyho zápis úkolů.</td></tr>
+      <tr><td>„Zapamatuj si…“ od kohokoli z týmu, se jménem a datem</td><td>na začátku</td><td class="note"></td></tr>
+      <tr class="group"><th colspan="3">Druhá fáze</th></tr>
+      <tr><td>Denní a týdenní přehledy</td><td>potom</td><td class="note">Shrnutí celého týmového chatu: ověříme, jestli to Google Chat aplikaci dovolí.</td></tr>
+      <tr><td>Čte boardy v Miru, připravuje a vyhodnocuje stand-upy</td><td>potom</td><td class="note">Screenshoty z Mira nepřečte.</td></tr>
+      <tr><td>Klientský dashboard a čerpání budgetu z Costlockeru</td><td>potom</td><td class="note">Čísla pro klienta potvrdí člověk.</td></tr>
+      <tr class="group"><th colspan="3">Po průzkumu</th></tr>
+      <tr><td>E-mail od klienta jako zdroj kontextu</td><td>až bude jasné jak</td><td class="note"></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Co je potřeba zařídit na začátku</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Krok</th><th>Kdo</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr><td>Říct, co má Charlie v první fázi dělat, pro koho a kde</td><td><span class="who w-d">Dušan</span></td><td class="note">Z toho vzniknou kritéria, podle kterých poznáme, že funguje.</td></tr>
+      <tr><td>Google Cloud: projekt, Chat aplikace, jméno a obrázek, kdo ji vidí, Pub/Sub</td><td><span class="who w-d">Dušan</span> <span class="who w-x">ověříme</span></td><td class="note">Podle připraveného návodu, krok po kroku. Milan to bez práv správce Workspace zvládl, Dušan by měl taky.</td></tr>
+      <tr><td>Přizvat Milana do toho projektu</td><td><span class="who w-d">Dušan</span></td><td class="note">Aby klíč pro server vytvořil Milan a nemusel se nikam posílat.</td></tr>
+      <tr><td>Klíč pro server a nastavení Chatu na serveru</td><td><span class="who w-m">Milan</span></td><td class="note">Jeden krok, pak se klíč u Milana smaže.</td></tr>
+      <tr><td>Projekt PCT v MeetCapture a kdo v něm je</td><td><span class="who w-d">Dušan</span></td><td class="note">Projekt už používáte.</td></tr>
+      <tr><td>Přístup Charlieho do MeetCapture (token jen pro projekt PCT)</td><td><span class="who w-d">Dušan</span> + <span class="who w-m">Milan</span></td><td class="note">Dušan token vytvoří, Milan ho bezpečně uloží na server.</td></tr>
+      <tr><td>Integrace v Notionu a připojení stránek PCT k ní</td><td><span class="who w-m">Milan</span> + <span class="who w-d">Dušan</span></td><td class="note">Integraci zakládá vlastník workspace v Notionu; stránky k ní připojí Dušan.</td></tr>
+      <tr><td>Účet na serveru, klíče, paměť, repozitář, Hermes, nasazování změn, kontroly</td><td><span class="who w-m">Milan</span></td><td class="note">Grid to dělá podle návodu, jako u Leady.</td></tr>
+      <tr><td>Přihlášení modelu</td><td><span class="who w-l">Lukáš</span></td><td class="note">Jedno schválení, Charlie běží na Lukášově předplatném.</td></tr>
+      <tr><td>Přidat Charlieho do týmového prostoru a založit si „Charlie test“</td><td><span class="who w-d">Dušan</span></td><td class="note">Člen prostoru může aplikaci přidat, pokud to nastavení prostoru nezakazuje.</td></tr>
+      <tr><td>Povaha Charlieho (jak mluví, jaký má humor)</td><td><span class="who w-d">Dušan</span></td><td class="note">Grid dá výchozí text, tým si ho upraví.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Po spuštění</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Co</th><th>Kdo</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr class="group"><th colspan="3">Dušan sám</th></tr>
+      <tr><td>Povaha a pravidla Charlieho</td><td><span class="who w-d">Dušan</span></td><td class="note">Úprava souboru v repozitáři, na serveru do hodiny.</td></tr>
+      <tr><td>Pravidelné úlohy (kdy co poslat a kam)</td><td><span class="who w-d">Dušan</span></td><td class="note">Totéž. Jen do prostorů, které jsou povolené.</td></tr>
+      <tr><td>Znalosti v repozitáři: brief, slovník, tone of voice klienta</td><td><span class="who w-d">Dušan</span></td><td class="note">Charlie je čte rovnou.</td></tr>
+      <tr><td>Repozitář na GitHubu</td><td><span class="who w-d">Dušan</span></td><td class="note">Dušan bude jeho správcem.</td></tr>
+      <tr><td>Kdo aplikaci v Google Chatu vidí a ve kterých prostorech je</td><td><span class="who w-d">Dušan</span></td><td class="note">V Google Cloud a v Chatu.</td></tr>
+      <tr><td>Kdo je v projektu PCT v MeetCapture</td><td><span class="who w-d">Dušan</span></td><td class="note"></td></tr>
+      <tr><td>Které stránky Notionu Charlie vidí</td><td><span class="who w-d">Dušan</span></td><td class="note">Připojením stránky k integraci.</td></tr>
+      <tr class="group"><th colspan="3">Přes Milana</th></tr>
+      <tr><td>Kdo smí s Charliem mluvit (seznam lidí na serveru)</td><td><span class="who w-m">Milan</span></td><td class="note">Dnes. Viz návrh níže.</td></tr>
+      <tr><td>Nový zdroj nebo nástroj (Miro, Costlocker, dashboard, e-mail) a jeho přístupové klíče</td><td><span class="who w-m">Milan</span></td><td class="note">Dnes. Viz návrh níže.</td></tr>
+      <tr><td>Nový prostor, kam smí posílat pravidelné úlohy</td><td><span class="who w-m">Milan</span></td><td class="note"></td></tr>
+      <tr><td>Aktualizace Hermesu, restart, když něco nejede</td><td><span class="who w-m">Milan</span></td><td class="note"></td></tr>
+      <tr class="group"><th colspan="3">Přes Lukáše</th></tr>
+      <tr><td>Model a jeho přihlášení, kapacita serveru</td><td><span class="who w-l">Lukáš</span></td><td class="note"></td></tr>
+      <tr><td>Změna pravidel, co správce smí</td><td><span class="who w-l">Lukáš</span></td><td class="note">Rozhodnutí o rolích správce je jeho.</td></tr>
+    </tbody>
+  </table></div>
+
+  <section class="ask">
+    <h2>Co navrhujeme, aby toho Dušan zvládl víc sám</h2>
+    <ol>
+      <li><b>Seznam lidí v repozitáři.</b> Kdo smí s Charliem mluvit, by si Dušan upravoval v repozitáři a server by to do hodiny převzal, stejně jako povahu a úlohy.</li>
+      <li><b>Dovednosti v repozitáři.</b> Postupy, které Charlie umí (například jak psát zápis pro klienta), by Dušan přidával sám jako soubory a server by je nasadil.</li>
+      <li><b>Nástroje z odsouhlaseného seznamu.</b> Dušan by si sám zapnul nástroj, který už jinde funguje, třeba Miro. Přístupové klíče by dál ukládal Milan, protože jsou na serveru.</li>
+    </ol>
+    <p style="margin-top:16px">Všechny tři rozšiřují dnešní pravidlo pro správce, takže je musí schválit Lukáš.</p>
+  </section>
+
+  <footer><span>Grid · 2FRESH</span><span>Podklad: use casy od Dušana (3. 12.) a schůzka Milana a Dušana (4. 12.)</span></footer>
+</div>
+</body>
+</html>
