@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Agent pro každý projekt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nápad k diskusi: lead designeři by si spravovali vlastního agenta pro svůj projekt, bez přístupu do Gridu a k ostatním agentům.">
+<meta name="description" content="Platná pravidla: lead designeři si spravují vlastního agenta pro svůj projekt, bez přístupu do Gridu a k ostatním agentům. Schváleno 28. 11., rozšířeno 5. 12. 2026.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..750&display=swap">
 <style>
 /* Layout: the 2FRESH preview look (MeetCapture previews): warm paper, near-black type, one pink accent; two-column feature sections, full-width figures, pink block for the questions. Single light theme on purpose. */
@@ -100,20 +100,20 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
 }
 </style>
 </head>
-<body>
+<body style="margin:0">
 
 <div class="shell">
   <header class="site-header">
     <span class="wordmark"><span class="dot" aria-hidden="true"></span>GRID</span>
     <span class="header-note">2FRESH · agenti týmů</span>
   </header>
-  <div class="banner">Nápad k diskusi, zatím nic nestavíme.</div>
+  <div class="banner">Schváleno. Role platí od 28. 11. 2026, rozšíření pro správce od 5. 12. 2026. Stránka ukazuje platný stav.</div>
 
   <section class="hero">
-    <div class="meta"><span class="pill">NÁPAD</span><span>28. listopadu 2026</span><span>Milan Chvojka pro Lukáše</span></div>
+    <div class="meta"><span class="pill">SCHVÁLENO</span><span>28. listopadu 2026, aktualizováno 5. prosince 2026</span><span>Milan Chvojka pro Lukáše</span></div>
     <h1>Agent pro každý projekt.</h1>
-    <p class="lead">Lead designeři by si spravovali vlastního agenta pro svůj projekt. Do Gridu a k ostatním agentům by přístup neměli. Zatím nevíme, jestli to budeme dělat, a chci znát tvůj názor.</p>
-    <p class="small">Na konci jsou tři otázky na tebe.</p>
+    <p class="lead">Lead designeři si spravují vlastního agenta pro svůj projekt. Do Gridu a k ostatním agentům přístup nemají.</p>
+    <p class="small">Co a kdy Lukáš schválil, je na konci stránky.</p>
   </section>
 
   <nav class="section-nav" aria-label="Obsah">
@@ -124,7 +124,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <a href="#zmena"><span>05</span>Jak se mění</a>
     <a href="#postup"><span>06</span>Postup</a>
     <a href="#naklady"><span>07</span>Náklady</a>
-    <a href="#otazky"><span>08</span>Otázky</a>
+    <a href="#otazky"><span>08</span>Schváleno</a>
   </nav>
 
   <section class="feature" id="kostka">
@@ -134,8 +134,8 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
       <div class="copy">
         <ul>
           <li><b>Podnět:</b> Dušan Ďurajka se ptal, jak je Leada postavená, a uvažuje o podobném agentovi pro svůj tým na projektu PCT. To mě inspirovalo nápad sepsat.</li>
-          <li><b>Dnes:</b> agenta umí založit a měnit jen ten, kdo pracuje v Gridu (Lukáš, Milan).</li>
-          <li><b>Nápad:</b> dvě role. Provozovatel agenta zakládá a určuje přístupy. Správce agenta ladí jeho chování přes repo agenta (Vault).</li>
+          <li><b>Dřív:</b> agenta uměl založit a měnit jen ten, kdo pracuje v Gridu (Lukáš, Milan).</li>
+          <li><b>Teď:</b> dvě role. Provozovatel agenta zakládá a stará se o server, model a zdroje. Správce agenta ladí jeho chování, vybírá, kdo s ním mluví, a připojuje konektory, vše přes repo agenta (Vault).</li>
           <li><b>Oddělení:</b> agent na ostatní agenty nevidí (platí už dnes). Správce nemá přístup do Gridu ani na server.</li>
           <li><b>Do budoucna:</b> stejným postupem by agenta mohl dostat každý lead designer. Z toho by mohl vzniknout interní produkt.</li>
         </ul>
@@ -156,7 +156,8 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
         <ul>
           <li>zakládá agenta: účet na serveru, klíče, paměť, Vault, Chat app</li>
           <li>připojuje model a zdroje (projekt v MeetCapture, stránky v Notionu)</li>
-          <li>určuje, kdo s agentem smí mluvit a jaké nástroje má</li>
+          <li>nástroje na serveru (spouštění kódu, prohlížeč) a konektory, které se na serveru spouštějí jako program</li>
+          <li>prostory v Chatu, kam smí agent posílat pravidelné úlohy</li>
           <li>aktualizace, zálohy, řešení výpadků</li>
         </ul>
       </div>
@@ -167,6 +168,8 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
           <li>povaha agenta a jak odpovídá (SOUL)</li>
           <li>pravidelné úlohy: připomínky, shrnutí schůzek, přehledy</li>
           <li>znalosti agenta: dokumenty a poznámky ve Vaultu</li>
+          <li>kdo s agentem smí mluvit, jen adresy @2fresh.cz (od 5. 12.)</li>
+          <li>konektory přes webovou adresu (Miro, dashboard) a jejich klíče, zašifrované tak, že je přečte jen agent (od 5. 12.)</li>
           <li>upravuje na GitHubu nebo ve vlastním Claude Code podle návodu ve Vaultu</li>
         </ul>
       </div>
@@ -213,8 +216,8 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
   <section class="feature" id="smi">
     <div class="feature-copy">
       <span class="eyebrow">04 / Co správce smí měnit</span>
-      <h2>Chování ano, přístupy a náklady ne.</h2>
-      <p class="copy">Co ovlivňuje bezpečnost, data klienta nebo náklady, zůstává u provozovatele.</p>
+      <h2>Chování, lidi a konektory ano. Server a náklady ne.</h2>
+      <p class="copy">Co ovlivňuje bezpečnost serveru, ostatní agenty nebo náklady, zůstává u provozovatele. Za lidi a konektory, které správce agentovi přidá, odpovídá správce.</p>
     </div>
     <div class="tbl">
       <table>
@@ -223,7 +226,10 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
           <tr><td>Povaha a styl odpovědí (SOUL)</td><td class="yes">ano</td><td>je to jeho agent a jeho tým</td></tr>
           <tr><td>Pravidelné úlohy (čas, text, kam posílá)</td><td class="yes">ano</td><td>jen do prostorů, kde agent už je</td></tr>
           <tr><td>Dokumenty a poznámky ve Vaultu</td><td class="yes">ano</td><td>znalosti agenta</td></tr>
-          <tr><td>Kdo s agentem smí mluvit</td><td class="no">ne</td><td>přístup k datům klienta, rozhoduje provozovatel</td></tr>
+          <tr><td>Kdo s agentem smí mluvit</td><td class="yes">ano, od 5. 12.</td><td>jen adresy @2fresh.cz; tým se mění a správce ho zná nejlíp</td></tr>
+          <tr><td>Konektory přes webovou adresu</td><td class="yes">ano, od 5. 12.</td><td>konektor vidí, co mu agent pošle, i podklady klienta; za výběr služby odpovídá správce</td></tr>
+          <tr><td>Klíče ke konektorům</td><td class="yes">ano, od 5. 12.</td><td>zašifrované pro agenta, nikam se neposílají; do logu jde jen otisk</td></tr>
+          <tr><td>Konektory spouštěné na serveru jako program</td><td class="no">ne</td><td>bezpečnost serveru</td></tr>
           <tr><td>Nástroje (spouštění kódu, prohlížeč…)</td><td class="no">ne</td><td>bezpečnost serveru</td></tr>
           <tr><td>Model a jeho nastavení</td><td class="no">ne</td><td>náklady a limity předplatného</td></tr>
           <tr><td>Zdroje mimo přidělený projekt</td><td class="no">ne</td><td>agent má vidět jen svůj projekt</td></tr>
@@ -240,10 +246,10 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
         <ol class="steps">
           <li><b>Správce upraví soubor</b> ve složce <code>agent/</code> ve Vaultu a uloží změnu (commit).</li>
           <li><b>Úloha na serveru</b> si každou hodinu Vault stáhne a zkontroluje, že se změna týká jen povolených souborů a má platný formát.</li>
-          <li><b>Platnou změnu nasadí</b> (SOUL, úlohy) a zapíše do logu, co nasadila.</li>
+          <li><b>Platnou změnu nasadí</b> (SOUL, úlohy, seznam lidí, konektory a klíče) a zapíše do logu, co nasadila. Změna lidí nebo konektorů restartuje agenta o dvě minuty později.</li>
           <li><b>Neplatnou změnu nenasadí</b> a napíše správci do Chatu proč. Agent jede dál s posledním platným nastavením.</li>
         </ol>
-        <p class="small" style="margin-top:14px">Část už funguje: Leadina povaha je ve Vaultu (<code>docs/leada-soul.md</code>) a na server ji dnes kopíruje Grid ručně. Nová je automatická kontrola a nasazení.</p>
+        <p class="small" style="margin-top:14px">Povaha a úlohy fungují u Leady od 28. 11. Lidi, konektory a klíče se zapínají pro každého agenta zvlášť, nejdřív u Charlieho; s ním je ověříme v provozu.</p>
       </div>
     </div>
   </section>
@@ -252,14 +258,14 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <div class="feature-copy">
       <span class="eyebrow">06 / Kdybychom do toho šli</span>
       <h2>Tři kroky, po každém se rozhodneme znovu.</h2>
-      <p class="copy">Fáze 1 je asi den práce v Gridu. Fáze 3 je zatím jen směr, rozhodne se podle zkušenosti z fází 1 a 2.</p>
+      <p class="copy">Fáze 3 je zatím jen směr, rozhodne se podle zkušenosti z fází 1 a 2.</p>
     </div>
     <div class="tbl">
       <table>
         <thead><tr><th>Fáze</th><th>Co</th><th>Hotovo, když</th></tr></thead>
         <tbody>
-          <tr><td>1. Leada jako první</td><td>nasazovací úloha a návod pro správce, správcem je Milan</td><td>Milanova změna SOUL ve Vaultu se do hodiny projeví a chybná změna se nenasadí</td></tr>
-          <tr><td>2. Agent pro PCT</td><td>založení stejně jako Leada, Dušan správcem</td><td>Dušan sám změní chování agenta a nemá přístup na server ani do Gridu</td></tr>
+          <tr><td>1. Leada jako první<br><span class="small">hotovo 28. 11.</span></td><td>nasazovací úloha a návod pro správce, správcem je Milan</td><td>Milanova změna SOUL ve Vaultu se do hodiny projeví a chybná změna se nenasadí</td></tr>
+          <tr><td>2. Agent pro PCT: Charlie<br><span class="small">připravuje se</span></td><td>založení stejně jako Leada, Dušan správcem a sám spravuje i lidi a konektory</td><td>Dušan sám změní chování agenta a nemá přístup na server ani do Gridu</td></tr>
           <tr><td>3. Pro všechny leady</td><td>žádost o agenta jedním formulářem, Grid založí podle postupu</td><td>nový agent do jednoho dne bez ruční práce mimo schválení</td></tr>
         </tbody>
       </table>
@@ -290,20 +296,19 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
   </section>
 
   <section class="feedback" id="otazky">
-    <span class="eyebrow">08 / Na co se tě chci zeptat</span>
-    <h2>Co si o tom myslíš?</h2>
+    <span class="eyebrow">08 / Co Lukáš schválil</span>
+    <h2>Dvě rozhodnutí.</h2>
     <ol>
-      <li><b>Dává ti to smysl?</b> Rozdělení na provozovatele a správce agenta, a lead designer bez přístupu do Gridu a na server.</li>
-      <li><b>Další agenti na tvém předplatném:</b> agent PCT by byl pátý na stejných limitech (Grid, Penny, Holly, Leada). Je to v pořádku, nebo bychom pro projektové agenty měli jiný účet?</li>
-      <li><b>Server:</b> jeden další agent se na grid-01 vejde. Agenti pro všechny leady by potřebovali větší server.</li>
+      <li><b>28. 11. 2026:</b> dvě role, provozovatel a správce agenta; správce bez přístupu do Gridu a na server. Agent pro PCT na Lukášově předplatném a na serveru grid-01.</li>
+      <li><b>5. 12. 2026:</b> správce si sám spravuje, kdo s agentem smí mluvit, konektory přes webovou adresu a jejich klíče.</li>
     </ol>
     <div class="then">
-      <p><b>Kdybychom do toho šli, od tebe:</b> souhlas s rolemi (zapíšeme ho do Gridu jako rozhodnutí) a potvrzení přihlášení modelu pro každého nového agenta, jako u Leady, asi 2 minuty.</p>
-      <p><b>Milan sám:</b> nasazovací úloha a návod pro správce (nejdřív na Leadě), založení agenta, přístup pro správce jen do jeho Vaultu.</p>
+      <p><b>Od Lukáše dál:</b> přihlášení modelu pro každého nového agenta (asi 2 minuty) a každé další rozšíření toho, co správce smí.</p>
+      <p><b>Agenti pro všechny leady</b> (fáze 3) budou potřebovat větší server; o tom se rozhodne zvlášť.</p>
     </div>
   </section>
 
-  <footer><span>Grid · 2FRESH</span><span>Náhled nápadu, 28. 11. 2026</span></footer>
+  <footer><span>Grid · 2FRESH</span><span>Schváleno 28. 11. 2026, aktualizováno 5. 12. 2026</span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Charlie: předávací protokol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Co jsme pro agenta Charlie udělali a rozhodli, co umí ve fázi 1 a 2 a v jakém pořadí se spouští.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..750&display=swap">
+<style>
+/* Same look as the Charlie division page: warm paper, one pink accent, owner chips. A handover record, so numbered steps and tables. Single light theme on purpose. */
+:root {
+  --paper: #faf9f6; --ink: #242323; --muted: #686762; --line: #dedcd6; --white: #ffffff;
+  --pink: #ff70af; --pink-soft: #ffe3ef; --pink-ink: #543041;
+  --d: #1f6b45; --d-bg: #dff3e7; --m: #24548f; --m-bg: #e2ecf8; --l: #8b2f52; --l-bg: #f7e1ea; --x: #8a5a00; --x-bg: #fbefd2;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; }
+.shell { max-width: 1100px; margin: 0 auto; padding-block: 0 48px;
+  padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
+.site-header { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 16px; }
+.wordmark { display: inline-flex; gap: 10px; align-items: center; font-weight: 720; font-size: 19px; letter-spacing: -.04em; }
+.dot { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); }
+.header-note { font-size: 13px; color: var(--muted); }
+h1, h2 { margin: 0; letter-spacing: -.04em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 650; margin: 56px 0 20px; }
+h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; margin: 56px 0 16px; }
+p { line-height: 1.6; margin: 0 0 12px; max-width: 760px; }
+.lead { font-size: 19px; color: var(--muted); }
+.muted { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0 20px; font-size: 13px; color: var(--muted); }
+.who { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.w-d { background: var(--d-bg); color: var(--d); }
+.w-m { background: var(--m-bg); color: var(--m); }
+.w-l { background: var(--l-bg); color: var(--l); }
+.w-x { background: var(--x-bg); color: var(--x); }
+.tbl { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+tr.group th { background: var(--pink-soft); color: var(--pink-ink); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+td:first-child { font-weight: 500; width: 42%; }
+td.note { color: var(--muted); font-size: 13px; }
+.ask { background: var(--pink); border-radius: 14px; padding: 36px; margin-top: 56px; }
+.ask h2 { margin-top: 0; }
+.ask ol { margin: 0; padding-left: 22px; max-width: 780px; font-size: 16px; line-height: 1.6; }
+.ask li { margin-bottom: 10px; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) {
+  .shell { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .ask { padding: 24px 20px; }
+}
+.guide { margin-top: 56px; }
+.step { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 14px; }
+.step h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -.02em; }
+.step ol, .step ul { margin: 0; padding-left: 22px; line-height: 1.65; }
+.step li { margin-bottom: 6px; }
+.step p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.step a { color: var(--ink); overflow-wrap: anywhere; }
+.steps { margin: 0; padding-left: 22px; line-height: 1.65; max-width: 820px; }
+.steps li { margin-bottom: 12px; }
+.done td:first-child::before { content: "✓ "; color: var(--d); }
+</style>
+</head>
+<body style="margin:0">
+
+<div class="shell">
+  <header class="site-header"><span class="wordmark"><span class="dot" aria-hidden="true"></span>GRID</span><span class="header-note">2FRESH · agent pro tým PCT</span></header>
+
+  <h1>Charlie: předávací protokol.</h1>
+  <p class="lead">Co jsme pro Charlieho zatím udělali a rozhodli, co bude umět v které fázi a jak se z toho složí běžící agent. Pro Dušana jako správce.</p>
+  <p class="muted">Stav 5. 12. 2026. Kdo co zařídí, podrobně: <a href="../charlie-kdo-co/" style="color:inherit">Charlie: kdo co zařídí</a>. Návod na Google Cloud a Chat: <a href="../charlie-kdo-co/#navod" style="color:inherit">tamtéž, na konci</a>.</p>
+
+  <div class="legend">
+    <span><span class="who w-d">Dušan</span> sám</span>
+    <span><span class="who w-m">Milan</span> Milan s Gridem, na serveru</span>
+    <span><span class="who w-l">Lukáš</span> přihlášení modelu</span>
+  </div>
+
+  <h2>Co je hotové a rozhodnuté</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Co</th><th>Kdy</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr class="done"><td>Tvoje use casy (13) a zápis ze schůzky 4. 12. zpracované do specifikace</td><td>5. 12.</td><td class="note">Každý use case porovnaný s tím, co už umí Holly, Leada a Penny.</td></tr>
+      <tr class="done"><td>Rozsah první fáze: MeetCapture, týmový a soukromý chat, Notion</td><td>5. 12.</td><td class="note">Rozhodl Milan. Miro až ve druhé fázi.</td></tr>
+      <tr class="done"><td>Archiv a znalosti projektu v Charlieho repozitáři, Notion jako stránka pro lidi</td><td>5. 12.</td><td class="note">Rozhodl Milan. Když ti to nebude sedět, změníme to.</td></tr>
+      <tr class="done"><td>Spravuješ sám: kdo s Charliem mluví, konektory přes webovou adresu a jejich klíče</td><td>5. 12.</td><td class="note">Schválil Lukáš. Server to umí převzít z repozitáře; vyzkoušené zatím mimo provoz, naostro to ověříme s Charliem.</td></tr>
+      <tr class="done"><td>Spravuješ sám: povaha Charlieho (SOUL) a pravidelné úlohy</td><td>28. 11.</td><td class="note">Platí pro všechny agenty se správcem, u Leady běží.</td></tr>
+      <tr class="done"><td>Návod na Google Cloud a Chat aplikaci</td><td>5. 12.</td><td class="note">Asi 30 minut v prohlížeči.</td></tr>
+      <tr class="done"><td>Přehled, co umějí naši agenti</td><td>5. 12.</td><td class="note"><a href="../co-umi-agenti/" style="color:inherit">Co umí naši agenti</a>. Charlie tam přibude po spuštění.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Fáze 1: co Charlie umí po spuštění</h2>
+  <p class="muted">U každé schopnosti je napsané, podle čeho poznáme, že funguje. Časy a limity jsou návrh, uprav je, pokud nesedí.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Schopnost</th><th>Funguje, když</th></tr></thead>
+    <tbody>
+      <tr><td>Přepisy schůzek PCT z MeetCapture: uloží je a vytáhne rozhodnutí, úkoly s jmény a otevřené otázky</td><td class="note">Nová nahrávka je v repozitáři do hodiny (v pracovní dny) a ty si záznam přečteš a potvrdíš.</td></tr>
+      <tr><td>Krátký zápis do týmového chatu po schůzce</td><td class="note">Do hodiny po uložení přepisu přijde do týmového prostoru nejvýš pět bodů, úkoly a odkaz na celý záznam. Potvrdí ho někdo z týmu kromě tebe.</td></tr>
+      <tr><td>Návrhy zápisů a e-mailů pro klienta</td><td class="note">Na požádání nebo po klientské schůzce přijde návrh jen do tvého soukromého chatu. Klientovi Charlie nic neposílá a ani nemá jak.</td></tr>
+      <tr><td>Odpovědi v týmovém chatu po zmínce @Charlie a v soukromém chatu</td><td class="note">Odpověď do 3 minut a s uvedeným zdrojem (schůzka a datum, stránka v Notionu).</td></tr>
+      <tr><td>Stránka projektu v Notionu</td><td class="note">Po schůzce jsou na ní nové poznámky a otevřené úkoly. Větší změnu briefu (víc než odstavec) Charlie nejdřív navrhne v soukromém chatu.</td></tr>
+      <tr><td>„Zapamätaj si…“ od kohokoli z týmu</td><td class="note">Uloží to se jménem a datem a odpoví, kam.</td></tr>
+      <tr><td>Tvoje změny povahy a úloh</td><td class="note">Do hodiny po uložení v repozitáři platí a Charlie ti to potvrdí v soukromém chatu.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Fáze 2 a dál</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Schopnost</th><th>Kdy</th><th>Co je k tomu potřeba</th></tr></thead>
+    <tbody>
+      <tr class="group"><th colspan="3">Fáze 2, až fáze 1 běží</th></tr>
+      <tr><td>Denní a týdenní přehledy do týmového prostoru, kopie v Notionu</td><td>fáze 2</td><td class="note">Ze schůzek a Notionu hned. Shrnutí celého týmového chatu potřebuje jednorázový souhlas správce Google Workspace a platí jen pro prostory, kde Charlie je.</td></tr>
+      <tr><td>Čtení boardů v Miru jako kontext</td><td>fáze 2</td><td class="note">Konektor Miro si připojíš sám. Screenshoty na boardech Charlie nepřečte.</td></tr>
+      <tr><td>Stand-up v Miru: zkopírovat včerejší frame, doplnit otevřené otázky, potom spojit s přepisem</td><td>fáze 2</td><td class="note">Navazuje na čtení Mira.</td></tr>
+      <tr><td>Klientský dashboard na Vercelu</td><td>fáze 2</td><td class="note">Přes tvůj konektor. Čísla pro klienta potvrdí člověk.</td></tr>
+      <tr><td>Čerpání budgetu projektu z Costlockeru</td><td>fáze 2</td><td class="note">Rozpočet projektu, ne hodiny jednotlivců.</td></tr>
+      <tr class="group"><th colspan="3">Fáze 3, po průzkumu</th></tr>
+      <tr><td>E-mail jako zdroj kontextu</td><td>fáze 3</td><td class="note">Sám jsi to označil za otázku k prozkoumání.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="margin-top:12px">Každá schopnost z fáze 2 a 3 dostane před stavbou vlastní kritéria, stejně jako fáze 1.</p>
+
+  <h2>Jak se to celé složí</h2>
+  <ol class="steps">
+    <li><span class="who w-d">Dušan</span> Pošle Milanovi: projekt PCT v MeetCapture, stránku projektu v Notionu, týmový prostor v Chatu a seznam lidí z týmu.</li>
+    <li><span class="who w-d">Dušan</span> Podle návodu založí projekt v Google Cloud a Chat aplikaci Charlie a přizve Milana. Milanovi pošle ID projektu a adresu servisního účtu z kroku 4.</li>
+    <li><span class="who w-m">Milan</span> Založí Charlieho na serveru: vlastní účet, šifrovací klíč, paměť, repozitář na GitHubu (ty jako správce), připojení Chatu, MeetCapture a Notionu, nasazování tvých změn včetně lidí a konektorů. Grid pak výsledek automaticky zkontroluje.</li>
+    <li><span class="who w-l">Lukáš</span> Jednou potvrdí přihlášení modelu, asi 2 minuty.</li>
+    <li><span class="who w-d">Dušan</span> Napíše Charliemu soukromou zprávu a založí prostor „Charlie test“ jen pro sebe a Charlieho.</li>
+    <li><span class="who w-m">Milan</span> Každá pravidelná úloha poběží nejdřív v „Charlie test“. Do týmového prostoru přejde, až v testu přijde zpráva z plánovaného běhu.</li>
+    <li><span class="who w-d">Dušan</span> Přidá Charlieho do týmového prostoru PCT a s týmem projde fázi 1 bod po bodu podle tabulky výše.</li>
+    <li><span class="who w-d">Dušan</span> Dál už sám: povaha, úlohy, lidi, konektory a znalosti v repozitáři. Návod bude v repozitáři ve složce <code>agent/</code>.</li>
+  </ol>
+
+  <section class="ask">
+    <h2>Co od tebe potřebujeme teď</h2>
+    <ol>
+      <li>Projekt PCT v MeetCapture, stránku projektu v Notionu, týmový prostor v Chatu a kdo je v týmu (jména a adresy @2fresh.cz).</li>
+      <li>Google Cloud a Chat aplikaci podle návodu. Když krok 1 skončí chybou o oprávnění, napiš Milanovi.</li>
+      <li><b>Které schůzky jdou do týmu.</b> Má se zápis z každé nahrávky v projektu PCT objevit v týmovém chatu a v Notionu, nebo jen z týmových schůzek? Interní nebo osobní schůzka uložená v projektu by se jinak shrnula všem.</li>
+      <li><b>Jak Charlie pozná schůzku s klientem</b>, aby po ní sám připravil návrh zápisu: podle slova v názvu schůzky, podle účastníků, nebo jen když ho požádáš?</li>
+      <li><b>Časy a limity ve fázi 1:</b> odpověď do 3 minut, zápis nejvýš pět bodů. Nechat, nebo změnit? A sedí ti archiv v repozitáři?</li>
+    </ol>
+  </section>
+
+  <footer><span>Grid · 2FRESH</span><span>Předávací protokol, stav 5. 12. 2026</span></footer>
+</div>
+</body>
+</html>
