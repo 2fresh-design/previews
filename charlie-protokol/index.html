@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Charlie: předávací protokol</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Co jsme pro agenta Charlie udělali a rozhodli, co umí ve fázi 1 a 2 a v jakém pořadí se spouští.">
+<meta name="description" content="Pro Dušana: co je pro agenta Charlie hotové, co přesně udělá on, co Charlie bude umět ve fázi 1 a 2 a v jakém pořadí se spustí.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..750&display=swap">
 <style>
 /* Same look as the Charlie division page: warm paper, one pink accent, owner chips. A handover record, so numbered steps and tables. Single light theme on purpose. */
@@ -62,6 +62,8 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
 .step a { color: var(--ink); overflow-wrap: anywhere; }
 .steps { margin: 0; padding-left: 22px; line-height: 1.65; max-width: 820px; }
 .steps li { margin-bottom: 12px; }
+.step h3 .n { color: var(--pink-ink); margin-right: 8px; }
+.why { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .done td:first-child::before { content: "✓ "; color: var(--d); }
 </style>
 </head>
@@ -71,82 +73,125 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
   <header class="site-header"><span class="wordmark"><span class="dot" aria-hidden="true"></span>GRID</span><span class="header-note">2FRESH · agent pro tým PCT</span></header>
 
   <h1>Charlie: předávací protokol.</h1>
-  <p class="lead">Co jsme pro Charlieho zatím udělali a rozhodli, co bude umět v které fázi a jak se z toho složí běžící agent. Pro Dušana jako správce.</p>
-  <p class="muted">Stav 5. 12. 2026. Kdo co zařídí, podrobně: <a href="../charlie-kdo-co/" style="color:inherit">Charlie: kdo co zařídí</a>. Návod na Google Cloud a Chat: <a href="../charlie-kdo-co/#navod" style="color:inherit">tamtéž, na konci</a>.</p>
+  <p class="lead">Dušane, tohle je přehled pro tebe jako správce Charlieho. Charlie zatím neběží. Tady je, co je připravené, co přesně uděláš ty, co bude Charlie umět a v jakém pořadí ho spustíme.</p>
+  <p class="muted">Stav 5. 12. 2026. Podrobné rozdělení práce: <a href="../charlie-kdo-co/" style="color:inherit">Charlie: kdo co zařídí</a>.</p>
 
-  <div class="legend">
-    <span><span class="who w-d">Dušan</span> sám</span>
-    <span><span class="who w-m">Milan</span> Milan s Gridem, na serveru</span>
-    <span><span class="who w-l">Lukáš</span> přihlášení modelu</span>
-  </div>
-
-  <h2>Co je hotové a rozhodnuté</h2>
+  <h2>Co je připravené</h2>
   <div class="tbl"><table>
     <thead><tr><th>Co</th><th>Kdy</th><th>Poznámka</th></tr></thead>
     <tbody>
-      <tr class="done"><td>Tvoje use casy (13) a zápis ze schůzky 4. 12. zpracované do specifikace</td><td>5. 12.</td><td class="note">Každý use case porovnaný s tím, co už umí Holly, Leada a Penny.</td></tr>
-      <tr class="done"><td>Rozsah první fáze: MeetCapture, týmový a soukromý chat, Notion</td><td>5. 12.</td><td class="note">Rozhodl Milan. Miro až ve druhé fázi.</td></tr>
-      <tr class="done"><td>Archiv a znalosti projektu v Charlieho repozitáři, Notion jako stránka pro lidi</td><td>5. 12.</td><td class="note">Rozhodl Milan. Když ti to nebude sedět, změníme to.</td></tr>
-      <tr class="done"><td>Spravuješ sám: kdo s Charliem mluví, konektory přes webovou adresu a jejich klíče</td><td>5. 12.</td><td class="note">Schválil Lukáš. Server to umí převzít z repozitáře; vyzkoušené zatím mimo provoz, naostro to ověříme s Charliem.</td></tr>
-      <tr class="done"><td>Spravuješ sám: povaha Charlieho (SOUL) a pravidelné úlohy</td><td>28. 11.</td><td class="note">Platí pro všechny agenty se správcem, u Leady běží.</td></tr>
-      <tr class="done"><td>Návod na Google Cloud a Chat aplikaci</td><td>5. 12.</td><td class="note">Asi 30 minut v prohlížeči.</td></tr>
-      <tr class="done"><td>Přehled, co umějí naši agenti</td><td>5. 12.</td><td class="note"><a href="../co-umi-agenti/" style="color:inherit">Co umí naši agenti</a>. Charlie tam přibude po spuštění.</td></tr>
+      <tr class="done"><td>Tvých 13 use casů a zápis ze schůzky 4. 12. jsme zpracovali do zadání Charlieho</td><td>5. 12.</td><td class="note">U každého use casu víme, jestli ho už umí jiný náš agent, nebo se musí postavit.</td></tr>
+      <tr class="done"><td>Co bude umět na začátku: přepisy z MeetCapture, týmový a soukromý chat, Notion</td><td>5. 12.</td><td class="note">Rozhodl Milan podle tvého dokumentu. Miro přijde ve druhé fázi.</td></tr>
+      <tr class="done"><td>Kam si bude ukládat archiv a znalosti projektu: do vlastního repozitáře na GitHubu; Notion zůstane stránka pro lidi</td><td>5. 12.</td><td class="note">Rozhodl Milan. Když ti to nebude sedět, změníme to.</td></tr>
+      <tr class="done"><td>Sám si budeš spravovat: kdo s Charliem smí mluvit, konektory (Miro a podobně) a jejich klíče</td><td>5. 12.</td><td class="note">Schválil Lukáš. Server to umí převzít z repozitáře; naostro to vyzkoušíme, až Charlie poběží.</td></tr>
+      <tr class="done"><td>Sám si budeš spravovat: povahu Charlieho a jeho pravidelné úlohy</td><td>28. 11.</td><td class="note">Takhle už to funguje u agentky Leady.</td></tr>
     </tbody>
   </table></div>
 
-  <h2>Fáze 1: co Charlie umí po spuštění</h2>
-  <p class="muted">U každé schopnosti je napsané, podle čeho poznáme, že funguje. Časy a limity jsou návrh, uprav je, pokud nesedí.</p>
+  <h2>Co uděláš ty, krok za krokem</h2>
+  <p class="muted">Kroky 1 až 5 můžeš dělat hned a v libovolném pořadí. Krok 6 přijde, až bude Charlie na serveru; dáme ti vědět.</p>
+
+  <div class="step">
+    <h3><span class="n">1</span>Projekt PCT v MeetCapture</h3>
+    <p style="color:var(--ink);font-size:15px;margin-top:0">Charlie bude číst jen schůzky, které jsou v jednom projektu v MeetCapture. Jiné tvoje nahrávky neuvidí. Proto potřebuje projekt, do kterého se schůzky PCT dostanou.</p>
+    <ol>
+      <li>Otevři MeetCapture, kde máš nahrávky schůzek, a založ nový projekt s názvem <b>PCT</b>. Pokud už takový projekt máš, použij ho.</li>
+      <li>Přidej do projektu lidi z týmu PCT (firemní účty @2fresh.cz). Ty v něm budeš jako správce.</li>
+      <li>Rozhodni, které schůzky do projektu patří. Jde to dvěma způsoby:
+        <ul>
+          <li><b>Ručně:</b> každý člen projektu přiřadí do projektu své schůzky sám. Cizí schůzku za někoho přiřadit nejde.</li>
+          <li><b>Automaticky pravidlem:</b> projekt sám přidá schůzky členů podle slov v názvu schůzky. Napíšeš, která slova schůzku přidají (třeba „PCT“, „Prague City Tourism“) a která ji naopak vyřadí (třeba „1:1“, „pohovor“).</li>
+        </ul>
+        Doporučujeme pravidlo, jinak se na schůzky zapomíná.</li>
+      <li>Než pravidlo zapneš, podívej se, které schůzky by přidalo. U Hollyho takhle široké slovo „Retro“ chytlo i retrospektivy jiných klientů.</li>
+    </ol>
+    <p class="why">Pokud nastavení pravidla v MeetCapture nenajdeš, pošli Milanovi seznam slov (přidat a vyřadit). Nastavíme ho spolu, potřebuje to tvoje přihlášení a asi 10 minut. Jak přesně se v MeetCapture jmenují tlačítka, jsme ze strany správce projektu zatím neověřovali; když se to bude lišit, pošli Milanovi screenshot.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">2</span>Stránka projektu v Notionu</h3>
+    <p style="color:var(--ink);font-size:15px;margin-top:0">Milan našel tuhle: <a href="https://app.notion.com/p/2fresh/Prague-City-Tourism-327e329f5d4080ebb62ccde856b5fb61">Prague City Tourism</a>. Potvrď, prosím:</p>
+    <ol>
+      <li>Je to ta správná stránka projektu?</li>
+      <li>Charlie uvidí tuhle stránku <b>a všechny stránky pod ní</b>, i ty, které pod ni někdo přidá později. Je pod ní něco, co Charlie vidět nemá (třeba osobní hodnocení nebo smlouvy)? Pokud ano, napiš co.</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">3</span>Kdo smí s Charliem mluvit a kde</h3>
+    <ol>
+      <li>Pošli seznam lidí, kteří smějí Charliemu psát: jméno a firemní e-mail @2fresh.cz. Ostatním Charlie neodpoví. Později si seznam budeš upravovat sám v repozitáři.</li>
+      <li>Napiš název týmového prostoru PCT v Google Chatu, kam Charlie bude posílat zápisy.</li>
+    </ol>
+    <p class="why">Milan v seznamu nebude. Kdyby se něco rozbilo, řeší to na serveru, ne v chatu.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">4</span>Google Cloud a Chat aplikace</h3>
+    <p style="color:var(--ink);font-size:15px;margin-top:0">Postup krok za krokem je v <a href="../charlie-kdo-co/#navod">návodu na Google Cloud a Chat</a>, asi 30 minut v prohlížeči. Díky tomu bude Charlie v Google Chatu jako aplikace, které se dá psát. Když krok 1 návodu skončí chybou o oprávnění, napiš Milanovi a dál nepokračuj.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">5</span>Tři rozhodnutí</h3>
+    <ol>
+      <li><b>Které schůzky se shrnou celému týmu.</b> Po každé schůzce z projektu PCT pošle Charlie do týmového prostoru krátký zápis a doplní stránku v Notionu. Má to dělat u <b>každé</b> schůzky v projektu, nebo jen u týmových? Příklad: kdyby se do projektu dostala tvoje schůzka 1:1 s někým z týmu, při „každé“ by její shrnutí viděl celý tým.</li>
+      <li><b>Jak Charlie pozná schůzku s klientem.</b> Po schůzce s klientem ti Charlie může sám připravit návrh zápisu nebo e-mailu pro klienta, do tvého soukromého chatu. Podle čeho ji má poznat? Možnosti: slovo v názvu schůzky (třeba „klient“), účastník s adresou klienta, nebo vůbec automaticky ne a návrh připraví, jen když ho požádáš.</li>
+      <li><b>Dvě čísla, podle kterých poznáme, že Charlie funguje.</b>
+        <ul>
+          <li>Když se Charliemu někdo zeptá, odpoví <b>do 3 minut</b>. Delší odpověď bereme jako chybu, kterou opravíme. (Leada odpovídá obvykle do půl minuty, výjimečně za dvě.)</li>
+          <li>Krátký zápis do týmového prostoru má <b>nejvýš 5 bodů</b> plus úkoly a odkaz na celý záznam.</li>
+        </ul>
+        Sedí ti obě čísla, nebo je chceš jinak?</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3><span class="n">6</span>Až bude Charlie na serveru</h3>
+    <ol>
+      <li><b>Klíč k MeetCapture.</b> V MeetCapture na stránce pro připojení AI agenta (záložka Token) vytvoříš klíč omezený jen na projekt PCT, s platností 365 dní. Klíč nikomu neposíláš: zašifruješ ho pro Charlieho a uložíš do jeho repozitáře. Přesný příkaz bude v repozitáři v souboru <code>agent/README.md</code>.</li>
+      <li>Napíšeš Charliemu soukromou zprávu (v Google Chatu „Nový chat“, vyhledej Charlie).</li>
+      <li>Založíš prostor <b>Charlie test</b> jen pro sebe a Charlieho. Každá pravidelná úloha poběží nejdřív tam; do týmového prostoru ji pustíme, až v testu přijde zpráva, kterou Charlie poslal sám podle plánu.</li>
+      <li>Přidáš Charlieho do týmového prostoru PCT a s týmem projdeš fázi 1 bod po bodu podle tabulky níže.</li>
+    </ol>
+  </div>
+
+  <h2>Fáze 1: co bude Charlie umět po spuštění</h2>
+  <p class="muted">U každé schopnosti je napsané, podle čeho poznáme, že funguje. Hotové bude, až to uvidíš ty nebo někdo z týmu.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Schopnost</th><th>Funguje, když</th></tr></thead>
+    <thead><tr><th>Co bude umět</th><th>Funguje, když</th></tr></thead>
     <tbody>
-      <tr><td>Přepisy schůzek PCT z MeetCapture: uloží je a vytáhne rozhodnutí, úkoly s jmény a otevřené otázky</td><td class="note">Nová nahrávka je v repozitáři do hodiny (v pracovní dny) a ty si záznam přečteš a potvrdíš.</td></tr>
-      <tr><td>Krátký zápis do týmového chatu po schůzce</td><td class="note">Do hodiny po uložení přepisu přijde do týmového prostoru nejvýš pět bodů, úkoly a odkaz na celý záznam. Potvrdí ho někdo z týmu kromě tebe.</td></tr>
-      <tr><td>Návrhy zápisů a e-mailů pro klienta</td><td class="note">Na požádání nebo po klientské schůzce přijde návrh jen do tvého soukromého chatu. Klientovi Charlie nic neposílá a ani nemá jak.</td></tr>
-      <tr><td>Odpovědi v týmovém chatu po zmínce @Charlie a v soukromém chatu</td><td class="note">Odpověď do 3 minut a s uvedeným zdrojem (schůzka a datum, stránka v Notionu).</td></tr>
-      <tr><td>Stránka projektu v Notionu</td><td class="note">Po schůzce jsou na ní nové poznámky a otevřené úkoly. Větší změnu briefu (víc než odstavec) Charlie nejdřív navrhne v soukromém chatu.</td></tr>
-      <tr><td>„Zapamätaj si…“ od kohokoli z týmu</td><td class="note">Uloží to se jménem a datem a odpoví, kam.</td></tr>
-      <tr><td>Tvoje změny povahy a úloh</td><td class="note">Do hodiny po uložení v repozitáři platí a Charlie ti to potvrdí v soukromém chatu.</td></tr>
+      <tr><td>Stáhne si přepisy schůzek z projektu PCT v MeetCapture a vytáhne z nich rozhodnutí, úkoly s jmény a otevřené otázky</td><td class="note">Nová nahrávka je u Charlieho do hodiny (v pracovní dny) a ty si záznam přečteš a potvrdíš, že sedí.</td></tr>
+      <tr><td>Po schůzce pošle krátký zápis do týmového prostoru</td><td class="note">Do hodiny po stažení přepisu přijde zápis (nejvýš 5 bodů, úkoly, odkaz na celý záznam). Potvrdí ho někdo z týmu kromě tebe.</td></tr>
+      <tr><td>Připraví návrh zápisu nebo e-mailu pro klienta</td><td class="note">Návrh přijde jen do tvého soukromého chatu a ty ho uznáš za použitelný. Klientovi Charlie nic neposílá a ani nemá jak: píše jen lidem ze seznamu a do prostorů v Google Chatu.</td></tr>
+      <tr><td>Odpoví na otázku v soukromém chatu a v týmovém prostoru, když ho někdo zmíní (@Charlie)</td><td class="note">Odpověď do 3 minut s uvedeným zdrojem (schůzka a datum, stránka v Notionu). Na zprávu, kde zmíněný není, neodpovídá. Ověří někdo z týmu kromě tebe.</td></tr>
+      <tr><td>Doplní stránku projektu v Notionu</td><td class="note">Po schůzce jsou na stránce nové poznámky a otevřené úkoly. Větší změnu briefu (víc než odstavec) ti nejdřív navrhne v soukromém chatu a provede ji, až řekneš ano.</td></tr>
+      <tr><td>Zapamatuje si, co mu někdo z týmu řekne („Zapamätaj si…“)</td><td class="note">Uloží to se jménem a datem, řekne kam, a když se na to někdo později zeptá, odpoví z toho.</td></tr>
+      <tr><td>Převezme tvoje změny z repozitáře: povahu, úlohy, seznam lidí, konektory</td><td class="note">Do hodiny po uložení platí a Charlie ti to potvrdí v soukromém chatu. Chybnou změnu odmítne a napíše proč.</td></tr>
     </tbody>
   </table></div>
 
   <h2>Fáze 2 a dál</h2>
+  <p class="muted">Až fáze 1 poběží. Každá schopnost dostane před stavbou vlastní „funguje, když“.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Schopnost</th><th>Kdy</th><th>Co je k tomu potřeba</th></tr></thead>
+    <thead><tr><th>Co bude umět</th><th>Kdy</th><th>Co je k tomu potřeba</th></tr></thead>
     <tbody>
-      <tr class="group"><th colspan="3">Fáze 2, až fáze 1 běží</th></tr>
-      <tr><td>Denní a týdenní přehledy do týmového prostoru, kopie v Notionu</td><td>fáze 2</td><td class="note">Ze schůzek a Notionu hned. Shrnutí celého týmového chatu potřebuje jednorázový souhlas správce Google Workspace a platí jen pro prostory, kde Charlie je.</td></tr>
-      <tr><td>Čtení boardů v Miru jako kontext</td><td>fáze 2</td><td class="note">Konektor Miro si připojíš sám. Screenshoty na boardech Charlie nepřečte.</td></tr>
-      <tr><td>Stand-up v Miru: zkopírovat včerejší frame, doplnit otevřené otázky, potom spojit s přepisem</td><td>fáze 2</td><td class="note">Navazuje na čtení Mira.</td></tr>
+      <tr><td>Denní a týdenní přehledy do týmového prostoru, kopie v Notionu</td><td>fáze 2</td><td class="note">Ze schůzek a Notionu půjde hned. Aby shrnul i celou konverzaci v týmovém prostoru, potřebuje jednorázový souhlas správce Google Workspace (Milan ani ty jím nejste); platil by jen pro prostory, kde Charlie je.</td></tr>
+      <tr><td>Bude číst boardy v Miru</td><td>fáze 2</td><td class="note">Konektor Miro si připojíš sám. Screenshoty na boardech nepřečte.</td></tr>
+      <tr><td>Stand-up v Miru: zkopíruje včerejší frame, doplní otevřené otázky, potom ho spojí s přepisem</td><td>fáze 2</td><td class="note">Navazuje na čtení Mira.</td></tr>
       <tr><td>Klientský dashboard na Vercelu</td><td>fáze 2</td><td class="note">Přes tvůj konektor. Čísla pro klienta potvrdí člověk.</td></tr>
-      <tr><td>Čerpání budgetu projektu z Costlockeru</td><td>fáze 2</td><td class="note">Rozpočet projektu, ne hodiny jednotlivců.</td></tr>
-      <tr class="group"><th colspan="3">Fáze 3, po průzkumu</th></tr>
+      <tr><td>Čerpání rozpočtu projektu z Costlockeru</td><td>fáze 2</td><td class="note">Rozpočet projektu, ne hodiny jednotlivců.</td></tr>
       <tr><td>E-mail jako zdroj kontextu</td><td>fáze 3</td><td class="note">Sám jsi to označil za otázku k prozkoumání.</td></tr>
     </tbody>
   </table></div>
-  <p class="muted" style="margin-top:12px">Každá schopnost z fáze 2 a 3 dostane před stavbou vlastní kritéria, stejně jako fáze 1.</p>
 
-  <h2>Jak se to celé složí</h2>
+  <h2>Pořadí spuštění</h2>
   <ol class="steps">
-    <li><span class="who w-d">Dušan</span> Pošle Milanovi: projekt PCT v MeetCapture, stránku projektu v Notionu, týmový prostor v Chatu a seznam lidí z týmu.</li>
-    <li><span class="who w-d">Dušan</span> Podle návodu založí projekt v Google Cloud a Chat aplikaci Charlie a přizve Milana. Milanovi pošle ID projektu a adresu servisního účtu z kroku 4.</li>
-    <li><span class="who w-m">Milan</span> Založí Charlieho na serveru: vlastní účet, šifrovací klíč, paměť, repozitář na GitHubu (ty jako správce), připojení Chatu, MeetCapture a Notionu, nasazování tvých změn včetně lidí a konektorů. Grid pak výsledek automaticky zkontroluje.</li>
-    <li><span class="who w-l">Lukáš</span> Jednou potvrdí přihlášení modelu, asi 2 minuty.</li>
-    <li><span class="who w-d">Dušan</span> Napíše Charliemu soukromou zprávu a založí prostor „Charlie test“ jen pro sebe a Charlieho.</li>
-    <li><span class="who w-m">Milan</span> Každá pravidelná úloha poběží nejdřív v „Charlie test“. Do týmového prostoru přejde, až v testu přijde zpráva z plánovaného běhu.</li>
-    <li><span class="who w-d">Dušan</span> Přidá Charlieho do týmového prostoru PCT a s týmem projde fázi 1 bod po bodu podle tabulky výše.</li>
-    <li><span class="who w-d">Dušan</span> Dál už sám: povaha, úlohy, lidi, konektory a znalosti v repozitáři. Návod bude v repozitáři ve složce <code>agent/</code>.</li>
+    <li><span class="who w-d">Dušan</span> Kroky 1 až 5 výše.</li>
+    <li><span class="who w-m">Milan</span> Založí Charlieho na serveru: vlastní účet oddělený od ostatních agentů, paměť, repozitář na GitHubu (ty v něm budeš správce), připojení Chatu a Notionu. Grid pak automaticky zkontroluje, že všechno odpovídá zadání a že Charlie nevidí na ostatní agenty.</li>
+    <li><span class="who w-l">Lukáš</span> Jednou potvrdí přihlášení k modelu, na kterém Charlie poběží (asi 2 minuty).</li>
+    <li><span class="who w-d">Dušan</span> Krok 6 výše: klíč k MeetCapture, první zpráva, prostor Charlie test, přidání do týmového prostoru.</li>
+    <li><span class="who w-d">Dušan</span> Projdeš s týmem fázi 1. Pak už si Charlieho spravuješ sám v repozitáři.</li>
   </ol>
-
-  <section class="ask">
-    <h2>Co od tebe potřebujeme teď</h2>
-    <ol>
-      <li>Projekt PCT v MeetCapture, stránku projektu v Notionu, týmový prostor v Chatu a kdo je v týmu (jména a adresy @2fresh.cz).</li>
-      <li>Google Cloud a Chat aplikaci podle návodu. Když krok 1 skončí chybou o oprávnění, napiš Milanovi.</li>
-      <li><b>Které schůzky jdou do týmu.</b> Má se zápis z každé nahrávky v projektu PCT objevit v týmovém chatu a v Notionu, nebo jen z týmových schůzek? Interní nebo osobní schůzka uložená v projektu by se jinak shrnula všem.</li>
-      <li><b>Jak Charlie pozná schůzku s klientem</b>, aby po ní sám připravil návrh zápisu: podle slova v názvu schůzky, podle účastníků, nebo jen když ho požádáš?</li>
-      <li><b>Časy a limity ve fázi 1:</b> odpověď do 3 minut, zápis nejvýš pět bodů. Nechat, nebo změnit? A sedí ti archiv v repozitáři?</li>
-    </ol>
-  </section>
 
   <footer><span>Grid · 2FRESH</span><span>Předávací protokol, stav 5. 12. 2026</span></footer>
 </div>
