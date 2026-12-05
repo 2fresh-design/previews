@@ -52,6 +52,14 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px;
   .shell { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .ask { padding: 24px 20px; }
 }
+.guide { margin-top: 56px; }
+.step { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 14px; }
+.step h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -.02em; }
+.step ol, .step ul { margin: 0; padding-left: 22px; line-height: 1.65; }
+.step li { margin-bottom: 6px; }
+.step p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.step a { color: var(--ink); overflow-wrap: anywhere; }
 </style>
 </head>
 <body style="margin:0">
@@ -61,7 +69,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px;
 
   <h1>Charlie: kdo co zařídí.</h1>
   <p class="lead">Charlie bude agent týmu PCT. Drží kontext projektu ze schůzek, chatu a Notionu a připravuje z něj zápisy, přehledy a odpovědi. Správcem je Dušan a cílem je, aby si Charlieho co nejvíc nastavoval a rozvíjel sám.</p>
-  <p class="muted">Návrh 5. 12. 2026. Co je označené „ověříme“, jsme ještě nezkoušeli.</p>
+  <p class="muted">Návrh 5. 12. 2026. Co je označené „ověříme“, jsme ještě nezkoušeli. <a href="#navod" style="color:inherit">Návod na Google Cloud a Chat</a> je na konci stránky.</p>
 
   <div class="legend">
     <span><span class="who w-d">Dušan</span> sám, bez čekání na kohokoli</span>
@@ -139,6 +147,60 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px;
       <li><b>Klíče ke konektorům.</b> Dušan klíč zašifruje tak, že ho umí přečíst jen Charlie na serveru, a uloží ho do repozitáře. Nikam se neposílá.</li>
     </ol>
     <p style="margin-top:16px">Milan je pro. Všechny tři rozšiřují dnešní pravidlo pro správce, takže je musí schválit Lukáš.</p>
+  </section>
+
+  <section class="guide" id="navod">
+    <h2>Návod pro Dušana: Charlie v Google Chatu</h2>
+    <p>Uděláš sám v prohlížeči, přihlášený firemním účtem. Trvá asi 30 minut. Kde je napsáno „zapiš si“, pošli hodnotu Milanovi, nejde o nic tajného. Když krok 1 skončí chybou o oprávnění, napiš Milanovi a dál nepokračuj: zatím nevíme jistě, jestli si projekt můžeš založit sám.</p>
+
+    <div class="step"><h3>1. Projekt</h3><ol>
+      <li>Otevři <a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com/projectcreate</a>.</li>
+      <li>Název projektu <code>charlie-chat</code>, organizace 2fresh.cz. Vytvoř.</li>
+      <li>Zapiš si <b>ID projektu</b> (pod názvem, obvykle <code>charlie-chat</code>).</li>
+    </ol></div>
+
+    <div class="step"><h3>2. Zapnout dvě služby</h3><p style="margin:0 0 10px">V horní liště měj vybraný projekt <code>charlie-chat</code>.</p><ol>
+      <li><a href="https://console.cloud.google.com/apis/library/chat.googleapis.com">Google Chat API</a>: tlačítko <b>Enable</b>.</li>
+      <li><a href="https://console.cloud.google.com/apis/library/pubsub.googleapis.com">Cloud Pub/Sub API</a>: tlačítko <b>Enable</b>.</li>
+    </ol></div>
+
+    <div class="step"><h3>3. Téma a odběr zpráv (Pub/Sub)</h3><p style="margin:0 0 10px">Tudy budou zprávy z Chatu chodit Charliemu na server.</p><ol>
+      <li><a href="https://console.cloud.google.com/cloudpubsub/topic/create">Vytvořit téma</a>: ID <code>charlie-chat-events</code>, políčko „Add a default subscription“ <b>odškrtni</b>. Vytvoř.</li>
+      <li><a href="https://console.cloud.google.com/cloudpubsub/subscription/create">Vytvořit odběr</a>:
+        <ul>
+          <li>Subscription ID <code>charlie-chat-events-sub</code>, Topic <code>charlie-chat-events</code></li>
+          <li>Delivery type <b>Pull</b>, Message retention <b>7 days</b></li>
+          <li>Expiration period <b>Never expire</b></li>
+        </ul></li>
+    </ol><p>Pozor na Expiration: výchozí nastavení odběr po 31 dnech nečinnosti smaže. U Leady se to stalo.</p></div>
+
+    <div class="step"><h3>4. Chat aplikace</h3><ol>
+      <li>Otevři <a href="https://console.cloud.google.com/apis/api/chat.googleapis.com/hangouts-chat">konfiguraci Google Chat API</a>.</li>
+      <li>App name <code>Charlie</code>. Avatar URL: veřejná adresa obrázku PNG, aspoň 256 px (připraví Grid, nebo dej vlastní). Description třeba „Asistent týmu PCT“.</li>
+      <li>Functionality: zaškrtni <b>Join spaces and group conversations</b>. Soukromé zprávy fungují i bez zaškrtávátka. App home nech vypnuté.</li>
+      <li>Connection settings: <b>Cloud Pub/Sub</b>, téma <code>projects/&lt;ID projektu&gt;/topics/charlie-chat-events</code>.</li>
+      <li>Visibility: <b>Make this Chat app available to specific people and groups</b>. Zadej sebe a lidi z týmu PCT. Tohle si budeš spravovat sám.</li>
+      <li>Logs: zaškrtni zapisování chyb. Ulož.</li>
+      <li>Na stránce se objeví adresa ve tvaru <code>service-&lt;číslo&gt;@gcp-sa-gsuiteaddons.iam.gserviceaccount.com</code>. <b>Zapiš si ji.</b></li>
+    </ol></div>
+
+    <div class="step"><h3>5. Dovolit Chatu posílat zprávy do tématu</h3><ol>
+      <li>Otevři <a href="https://console.cloud.google.com/cloudpubsub/topic/list">seznam témat</a>, téma <code>charlie-chat-events</code>, záložka <b>Permissions</b>, <b>Add principal</b>.</li>
+      <li>Adresa z kroku 4 s rolí <b>Pub/Sub Publisher</b>.</li>
+      <li>Totéž pro <code>chat-api-push@system.gserviceaccount.com</code>, role <b>Pub/Sub Publisher</b>.</li>
+    </ol><p>Bez prvního řádku Chat ukáže „not responding“ a zpráva na server nedorazí.</p></div>
+
+    <div class="step"><h3>6. Přizvat Milana</h3><ol>
+      <li>Otevři <a href="https://console.cloud.google.com/iam-admin/iam">IAM</a>, <b>Grant access</b>.</li>
+      <li>Milanův firemní e-mail, role <b>Owner</b>.</li>
+    </ol><p>Milan pak v projektu sám vytvoří účet a klíč pro server. Klíč tak nikam neposíláš a nemáš ho u sebe.</p></div>
+
+    <div class="step"><h3>7. Napiš Milanovi, pak vyzkoušej</h3><ol>
+      <li>Pošli Milanovi ID projektu a adresu z kroku 4.</li>
+      <li>Až Milan potvrdí, že je Charlie na serveru připojený, napiš Charliemu soukromou zprávu (v Chatu „Nový chat“, vyhledej Charlie).</li>
+      <li>Založ prostor <b>Charlie test</b>, kde budeš jen ty a Charlie. Tam se zkouší nové úlohy dřív, než je uvidí tým.</li>
+      <li>Přidej Charlieho do týmového prostoru PCT.</li>
+    </ol></div>
   </section>
 
   <footer><span>Grid · 2FRESH</span><span>Podklad: use casy od Dušana (3. 12.) a schůzka Milana a Dušana (4. 12.)</span></footer>
