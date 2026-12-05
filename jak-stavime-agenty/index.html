@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Jak stavíme agenty</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Návrh ke schválení: jak v Gridu stavět a ověřovat agenty, aby chyby nenacházeli lidé v chatu.">
+<meta name="description" content="Schválený postup: jak v Gridu stavíme a ověřujeme agenty, aby chyby nenacházeli lidé v chatu. Stav k 5. 12. 2026.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..750&display=swap">
 <style>
 /* Layout: the 2FRESH preview look (MeetCapture previews): warm paper, near-black type, one pink accent; two-column feature sections, full-width figures, pink block for the questions. Single light theme on purpose. */
@@ -100,7 +100,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
 }
 </style>
 </head>
-<body>
+<body style="margin:0">
 
 <div class="shell">
   <header class="site-header">
@@ -109,10 +109,10 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
   </header>
 
   <section class="hero">
-    <div class="meta"><span class="pill">NÁVRH</span><span>30. listopadu 2026</span><span>Milan Chvojka pro Lukáše</span></div>
+    <div class="meta"><span class="pill">SCHVÁLENO</span><span>30. listopadu 2026, stav k 5. prosinci 2026</span><span>Milan Chvojka pro Lukáše</span></div>
     <h1>Jak stavíme agenty.</h1>
-    <p class="lead">Při stavbě Hollyho a Leady vzniklo 36 chyb a předělávek. Třetinu z nich našel až člověk v chatu. Navrhuji doplnit do Gridu dva kroky, které dnes chybí: napsat předem, podle čeho poznáme, že je věc hotová, a vyzkoušet ji stejnou cestou, jakou pak poběží naostro, než ji uvidí tým.</p>
-    <p class="small">Na konci jsou tři věci, které potřebuji schválit od tebe.</p>
+    <p class="lead">Při stavbě Hollyho a Leady vzniklo 36 chyb a předělávek. Třetinu z nich našel až člověk v chatu. Do Gridu jsme proto doplnili dva kroky, které chyběly: napsat předem, podle čeho poznáme, že je věc hotová, a vyzkoušet ji stejnou cestou, jakou pak poběží naostro, než ji uvidí tým.</p>
+    <p class="small">Lukáš návrh schválil 30. 11. Co z něj je hotové, je v části Postup; co schválil, na konci.</p>
   </section>
 
   <nav class="section-nav" aria-label="Obsah">
@@ -122,7 +122,7 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
     <a href="#doplnit">Co doplnit</a>
     <a href="#zmenit">Co změnit a zrušit</a>
     <a href="#postup">Postup</a>
-    <a href="#otazky">Ke schválení</a>
+    <a href="#otazky">Schváleno</a>
   </nav>
 
   <section class="feature" id="kostka">
@@ -238,33 +238,33 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 32p
   <section class="feature" id="postup">
     <div class="feature-copy">
       <span class="eyebrow">Postup</span>
-      <h2>Čtyři kroky, první na Leadě.</h2>
+      <h2>Čtyři kroky, první na Leadě. Stav k 5. 12.</h2>
       <p class="copy">Leada je vhodný první případ. Její připomínka 24 hodin před Lead the way má poprvé přijít v pondělí 7. prosince v 8:30 a úloha, která by ji poslala, na serveru zatím není (ověřeno 30. listopadu výpisem plánovaných úloh).</p>
     </div>
     <div class="tbl">
       <table>
-        <thead><tr><th>Krok</th><th>Co se udělá</th><th>Hotovo, když</th></tr></thead>
+        <thead><tr><th>Krok</th><th>Co se udělá</th><th>Hotovo, když</th><th>Stav 5. 12.</th></tr></thead>
         <tbody>
-          <tr><td>1. Kontrola agenta a zkušební prostor</td><td>Kontrolní skript nad běžícím agentem a zkušební prostor pro každého agenta.</td><td>Skript proběhne nad Hollym i Leadou a vypíše rozdíly. Leadina připomínka projde plánovaným během ve zkušebním prostoru před 7. prosincem.</td></tr>
-          <tr><td>2. Kritéria přijetí na Leadě</td><td>Kritéria přijetí ke každé Leadině povinnosti. Její záznam rozdělený na specifikaci a stav.</td><td>Každá Leadina povinnost má řádek s kritériem a dokladem. Ověření izolace a ověření povinností s lidmi jsou uzavřené na základě dokladů, ne odhadu.</td></tr>
-          <tr><td>3. Testy skriptů</td><td>Testy pro skripty, které běží u agentů. Kontrola tajemství při uložení.</td><td>CI pouští všechny testy. Pět skriptů u agentů má test.</td></tr>
-          <tr><td>4. Před agentem pro PCT</td><td>Výchozí profil agenta, nezávislá kontrola před spuštěním a tři drobné úpravy zápisů z předchozí tabulky.</td><td>Agent pro Dušana vznikne z výchozího profilu a jeho specifikace projde kontrolou proti lessons, než se začne stavět.</td></tr>
+          <tr><td>1. Kontrola agenta a zkušební prostor</td><td>Kontrolní skript nad běžícím agentem a zkušební prostor pro každého agenta.</td><td>Skript proběhne nad Hollym i Leadou a vypíše rozdíly. Leadina připomínka projde plánovaným během ve zkušebním prostoru před 7. prosincem.</td><td>Hotovo. Holly i Leada kontrolou procházejí a mají zkušební prostor, do obou přišla zpráva z plánovaného běhu. Chybí jen očekávání pro Penny.</td></tr>
+          <tr><td>2. Kritéria přijetí na Leadě</td><td>Kritéria přijetí ke každé Leadině povinnosti. Její záznam rozdělený na specifikaci a stav.</td><td>Každá Leadina povinnost má řádek s kritériem a dokladem. Ověření izolace a ověření povinností s lidmi jsou uzavřené na základě dokladů, ne odhadu.</td><td>Rozpracováno. Kritéria má každá povinnost a izolace je uzavřená. Několik povinností čeká na skutečnou schůzku nebo zprávu, první připomínka v týmovém prostoru 7. 12.</td></tr>
+          <tr><td>3. Testy skriptů</td><td>Testy pro skripty, které běží u agentů. Kontrola tajemství při uložení.</td><td>CI pouští všechny testy. Pět skriptů u agentů má test.</td><td>Hotovo. Testy běží v CI.</td></tr>
+          <tr><td>4. Před agentem pro PCT</td><td>Výchozí profil agenta, nezávislá kontrola před spuštěním a tři drobné úpravy zápisů z předchozí tabulky.</td><td>Agent pro Dušana vznikne z výchozího profilu a jeho specifikace projde kontrolou proti lessons, než se začne stavět.</td><td>Rozpracováno. Nezávislá kontrola funguje a u Charlieho už našla díry, které jsme opravili. Zápisy upravené. Výchozí profil agenta vznikne s Charliem.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="feedback" id="otazky">
-    <span class="eyebrow">Ke schválení</span>
-    <h2>Co potřebuji od tebe.</h2>
+    <span class="eyebrow">Schváleno</span>
+    <h2>Co Lukáš schválil.</h2>
     <ol>
-      <li><b>Souhlas se směrem.</b> Dva nové kroky (kritéria předem, zkouška před spuštěním) a kontrolní skript, do kterého se zapisuje každé nové poučení.</li>
-      <li><b>Tři nová pravidla v <code>CLAUDE.md</code>.</b> Specifikace agenta má kritéria přijetí. Nová úloha běží nejdřív ve zkušebním prostoru plánovaným během. Opakovaná lesson končí kontrolou ve skriptu. Přesné znění ti pošlu zvlášť, než se cokoli změní.</li>
-      <li><b>Jednotný postup pro založení agenta udělat už teď.</b> V plánu ho máme až na později, po tom, co se Penny osvědčí v běžném provozu. Navrhuji ho připravit před agentem pro PCT, aby třetí agent nevznikal kopírováním nastavení z druhého.</li>
+      <li><b>Směr, 30. 11.:</b> dva nové kroky (kritéria předem, zkouška před spuštěním) a kontrolní skript, do kterého se zapisuje každé nové poučení.</li>
+      <li><b>Pravidla v <code>CLAUDE.md</code>:</b> specifikace agenta má kritéria přijetí, nová úloha běží nejdřív ve zkušebním prostoru plánovaným během, opakovaná lesson končí kontrolou ve skriptu. Přesné znění schválil zvlášť, <a href="../zneni-pravidel-claude-md/" style="text-decoration:underline">tady</a>; v Gridu platí od 5. 12.</li>
+      <li><b>Jednotný postup pro založení agenta</b> připravit ještě před agentem pro PCT, ne až po Penny.</li>
     </ol>
   </section>
 
-  <footer><span>Grid · 2FRESH</span><span>Návrh ke schválení, 30. 11. 2026</span></footer>
+  <footer><span>Grid · 2FRESH</span><span>Schváleno 30. 11. 2026, stav k 5. 12. 2026</span></footer>
 </div>
 </body>
 </html>
