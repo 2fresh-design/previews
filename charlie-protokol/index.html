@@ -73,8 +73,8 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
   <header class="site-header"><span class="wordmark"><span class="dot" aria-hidden="true"></span>GRID</span><span class="header-note">2FRESH · agent pro tým PCT</span></header>
 
   <h1>Charlie: předávací protokol.</h1>
-  <p class="lead">Dušane, tohle je přehled pro tebe jako správce Charlieho. Charlie zatím neběží. Tady je, co je připravené, co přesně uděláš ty, co bude Charlie umět a v jakém pořadí ho spustíme.</p>
-  <p class="muted">Stav 5. 12. 2026. Podrobné rozdělení práce: <a href="../charlie-kdo-co/" style="color:inherit">Charlie: kdo co zařídí</a>.</p>
+  <p class="lead">Dušane, tohle je přehled pro tebe jako správce Charlieho. Charlie od 7. 12. běží na serveru, ale ještě nestahuje schůzky a není v týmovém prostoru. Tady je, co je hotové, co přesně uděláš ty, co bude Charlie umět a v jakém pořadí to spustíme.</p>
+  <p class="muted">Stav 7. 12. 2026. Podrobné rozdělení práce: <a href="../charlie-kdo-co/" style="color:inherit">Charlie: kdo co zařídí</a>.</p>
 
   <h2>Co je připravené</h2>
   <div class="tbl"><table>
@@ -89,7 +89,7 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
   </table></div>
 
   <h2>Co uděláš ty, krok za krokem</h2>
-  <p class="muted">Kroky 1 až 5 můžeš dělat hned a v libovolném pořadí. Krok 6 přijde, až bude Charlie na serveru; dáme ti vědět.</p>
+  <p class="muted">Kroky 1 až 5 máš hotové (odpovědi 7. 12.). Teď je na řadě krok 6.</p>
 
   <div class="step">
     <h3><span class="n">1</span>Projekt PCT v MeetCapture</h3>
@@ -146,12 +146,15 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
   </div>
 
   <div class="step">
-    <h3><span class="n">6</span>Až bude Charlie na serveru</h3>
+    <h3><span class="n">6</span>Charlie běží: co uděláš teď</h3>
+    <p>Charlie je od 7. 12. na serveru, přihlášený k modelu a připojený do Google Chatu. Odpovídá jen lidem ze seznamu (ty, Petr, Markéta, Klára, Andrea). Kroky dělej v tomhle pořadí.</p>
     <ol>
-      <li><b>Klíč k MeetCapture.</b> V MeetCapture na stránce pro připojení AI agenta (záložka Token) vytvoříš klíč omezený jen na projekt PCT, s platností 365 dní. Klíč nikomu neposíláš: zašifruješ ho pro Charlieho a uložíš do jeho repozitáře. Přesný příkaz bude v repozitáři v souboru <code>agent/README.md</code>.</li>
-      <li>Napíšeš Charliemu soukromou zprávu (v Google Chatu „Nový chat“, vyhledej Charlie).</li>
-      <li>Založíš prostor <b>Charlie test</b> jen pro sebe a Charlieho. Každá pravidelná úloha poběží nejdřív tam; do týmového prostoru ji pustíme, až v testu přijde zpráva, kterou Charlie poslal sám podle plánu.</li>
-      <li>Přidáš Charlieho do týmového prostoru PCT a s týmem projdeš fázi 1 bod po bodu podle tabulky níže.</li>
+      <li><b>Pozvánka do repozitáře.</b> Na e-mail k tvému osobnímu GitHub účtu ti přišla pozvánka od GitHubu do repozitáře <a href="https://github.com/2fresh-design/pct">2fresh-design/pct</a>. Přijmi ji. Máš v něm práva správce, jinam do 2fresh-design nevidíš. Návod ke složce <code>agent/</code> je v <code>agent/README.md</code>.</li>
+      <li><b>Soukromá zpráva Charliemu.</b> V Google Chatu klikni na „Nový chat“, vyhledej <b>Charlie</b> a napiš mu cokoli. Tím vznikne váš soukromý chat. Tam ti bude Charlie hlásit, co ze tvých změn v repozitáři nasadil nebo odmítl. Dej Milanovi vědět, že jsi napsal; zapne pak pravidelné nasazování.</li>
+      <li><b>Testovací místnost.</b> Milan založil místnost na zkoušení a přidá tě do ní. <b>Charlieho do ní přidáš ty</b> (v místnosti „Přidat lidi a aplikace“, vyhledej Charlie). Milan to udělat nemůže: není na seznamu lidí, takže ho Charlie neposlouchá, a v Chatu Charlieho nejspíš ani nenajde, protože v nastavení aplikace (Visibility) je jen tým. Milan v místnosti uvidí, co Charlie pošle, a pomůže s laděním, ale Charlieho řídíš jen ty. Každá nová pravidelná úloha poběží nejdřív tady; do týmového prostoru ji pustíme, až tu přijde zpráva, kterou Charlie poslal sám podle plánu.</li>
+      <li><b>Klíč k MeetCapture.</b> V MeetCapture na stránce pro připojení AI agenta (záložka Token) vytvoř klíč omezený jen na projekt PCT, s platností 365 dní. Nikomu ho neposílej: zašifruj ho pro Charlieho a ulož do repozitáře jako <code>agent/keys/OWNER_MEETCAPTURE.age</code>. Přesný příkaz je v <code>agent/README.md</code>, část „Klíč k MeetCapture“. Bez klíče Charlie schůzky nestáhne.</li>
+      <li><b>Obrázek aplikace.</b> V nastavení Chat aplikace (Google Cloud, projekt charlie-chat, Chat API, Configuration) vyplň Avatar URL: veřejná a stálá adresa obrázku PNG, aspoň 256 px. Odkaz, který časem vyprší, se v Chatu po čase vrátí na prázdnou ikonu.</li>
+      <li><b>Týmový prostor až nakonec.</b> Charlieho přidáš do prostoru Prague City Tourism, až v testovací místnosti uvidíš, že zápis ze schůzky funguje. Pak s týmem projdeš fázi 1 bod po bodu podle tabulky níže.</li>
     </ol>
   </div>
 
@@ -189,11 +192,11 @@ code { font-size: .9em; background: var(--pink-soft); color: var(--pink-ink); pa
     <li><span class="who w-d">Dušan</span> Kroky 1 až 5 výše.</li>
     <li><span class="who w-m">Milan</span> Založí Charlieho na serveru: vlastní účet oddělený od ostatních agentů, paměť, repozitář na GitHubu (ty v něm budeš správce), připojení Chatu a Notionu. Grid pak automaticky zkontroluje, že všechno odpovídá zadání a že Charlie nevidí na ostatní agenty.</li>
     <li><span class="who w-l">Lukáš</span> Jednou potvrdí přihlášení k modelu, na kterém Charlie poběží (asi 2 minuty).</li>
-    <li><span class="who w-d">Dušan</span> Krok 6 výše: klíč k MeetCapture, první zpráva, prostor Charlie test, přidání do týmového prostoru.</li>
+    <li><span class="who w-d">Dušan</span> Krok 6 výše: pozvánka do repozitáře, první zpráva, testovací místnost, klíč k MeetCapture, obrázek, nakonec týmový prostor.</li>
     <li><span class="who w-d">Dušan</span> Projdeš s týmem fázi 1. Pak už si Charlieho spravuješ sám v repozitáři.</li>
   </ol>
 
-  <footer><span>Grid · 2FRESH</span><span>Předávací protokol, stav 5. 12. 2026</span></footer>
+  <footer><span>Grid · 2FRESH</span><span>Předávací protokol, stav 7. 12. 2026</span></footer>
 </div>
 </body>
 </html>
